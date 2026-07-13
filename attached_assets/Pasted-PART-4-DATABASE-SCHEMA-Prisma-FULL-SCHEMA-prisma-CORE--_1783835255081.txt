@@ -1,0 +1,886 @@
+PART 4: DATABASE SCHEMA (Prisma)
+FULL SCHEMA:
+prisma
+// ==================== CORE ====================
+
+model User {
+  id                 String              @id @default(cuid())
+  telegramId         BigInt              @unique
+  telegramUsername   String?
+  firstName          String
+  lastName           String?
+  displayName        String
+  role               Role                @default(BUYER)
+  status             UserStatus          @default(ACTIVE)
+  tokenVersion       Int                 @default(0)
+  ageConfirmed       Boolean             @default(false)
+  tosAcceptedAt      DateTime?
+  lastActiveAt       DateTime?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  creatorProfile     CreatorProfile?
+  storefront         Storefront?
+  products           Product[]
+  services           Service[]
+  posts              Post[]
+  purchases          Purchase[]
+  wallet             Wallet?
+  followers          Follow[]            @relation("Follower")
+  following          Follow[]            @relation("Following")
+  subscriptions      Subscription[]      @relation("Subscriber")
+  subscribers        Subscription[]      @relation("Creator")
+  comments           Comment[]
+  likes              Like[]
+  sentMessages       Message[]           @relation("Sender")
+  conversations      Conversation[]
+  payments           Payment[]
+  bankAccounts       BankAccount[]
+  disputes           Dispute[]
+  reports            Report[]
+  appeals            Appeal[]
+  verificationRequest VerificationRequest?
+  notifications      Notification[]
+  blocks             Block[]             @relation("Blocker")
+  blockedBy          Block[]             @relation("Blocked")
+  livestreams        LiveStream[]
+  streamViewers      LiveStreamViewer[]
+  chatMessages       LiveChatMessage[]
+}
+
+model CreatorProfile {
+  id                 String              @id @default(cuid())
+  userId             String              @unique
+  username           String              @unique
+  bio                String?
+  city               String?
+  verifiedAt         DateTime?
+  verificationStatus VerificationStatus  @default(PENDING)
+  isVacationMode     Boolean             @default(false)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+  storefront         Storefront?
+}
+
+model Storefront {
+  id                 String              @id @default(cuid())
+  creatorProfileId   String              @unique
+  bannerFileRef      String?
+  profilePhotoRef    String?
+  themeColor         String              @default("#4F46E5")
+  socialLinks        Json?
+  featuredProductId  String?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  creatorProfile     CreatorProfile      @relation(fields: [creatorProfileId], references: [id])
+  featuredProduct    Product?            @relation(fields: [featuredProductId], references: [id])
+}
+
+model Category {
+  id                 String              @id @default(cuid())
+  name               String
+  slug               String              @unique
+  icon               String?
+  description        String?
+  displayOrder       Int                 @default(0)
+  isActive           Boolean             @default(true)
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  products           Product[]
+  services           Service[]
+}
+
+// ==================== PRODUCTS ====================
+
+model Product {
+  id                 String              @id @default(cuid())
+  creatorId          String
+  title              String
+  slug               String              @unique
+  description        String
+  categoryId         String?
+  price              Decimal?
+  isFree             Boolean             @default(false)
+  status             ProductStatus       @default(DRAFT)
+  thumbnailFileRef   String?
+  previewImages      Json?
+  tags               Json?
+  totalSales         Int                 @default(0)
+  averageRating      Decimal             @default(0)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  publishedAt        DateTime?
+
+  // Relations
+  creator            User                @relation(fields: [creatorId], references: [id])
+  category           Category?           @relation(fields: [categoryId], references: [id])
+  files              ProductFile[]
+  purchases          Purchase[]
+  reviews            Review[]
+  coupons            Coupon[]
+  storefrontFeatured Storefront?         @relation("FeaturedProduct")
+}
+
+model ProductFile {
+  id                 String              @id @default(cuid())
+  productId          String
+  fileReference      String
+  originalFilename   String?
+  fileSize           BigInt?
+  displayName        String?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  product            Product             @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+// ==================== SERVICES ====================
+
+model Service {
+  id                 String              @id @default(cuid())
+  creatorId          String
+  title              String
+  slug               String              @unique
+  description        String
+  categoryId         String?
+  price              Decimal
+  deliveryDays       Int
+  requirementsText   String?
+  thumbnailFileRef   String?
+  status             ServiceStatus       @default(DRAFT)
+  totalCompleted     Int                 @default(0)
+  averageRating      Decimal             @default(0)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  creator            User                @relation(fields: [creatorId], references: [id])
+  category           Category?           @relation(fields: [categoryId], references: [id])
+  requests           ServiceRequest[]
+  reviews            Review[]
+}
+
+model ServiceRequest {
+  id                 String              @id @default(cuid())
+  serviceId          String
+  buyerId            String
+  creatorId          String
+  briefText          String
+  briefAttachments   Json?
+  status             ServiceRequestStatus @default(PENDING)
+  revisionCount      Int                 @default(0)
+  acceptedAt         DateTime?
+  deadline           DateTime?
+  deliveredAt        DateTime?
+  completedAt        DateTime?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  service            Service             @relation(fields: [serviceId], references: [id])
+  buyer              User                @relation(fields: [buyerId], references: [id])
+  creator            User                @relation(fields: [creatorId], references: [id])
+  dispute            Dispute?
+}
+
+// ==================== CONTENT ====================
+
+model Post {
+  id                 String              @id @default(cuid())
+  creatorId          String
+  contentText        String?
+  visibility         PostVisibility      @default(PUBLIC)
+  hasContentWarning  Boolean             @default(false)
+  contentWarningText String?
+  likeCount          Int                 @default(0)
+  commentCount       Int                 @default(0)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  creator            User                @relation(fields: [creatorId], references: [id])
+  media              PostMedia[]
+  comments           Comment[]
+  likes              Like[]
+}
+
+model PostMedia {
+  id                 String              @id @default(cuid())
+  postId             String
+  mediaType          MediaType
+  fileReference      String
+  displayOrder       Int                 @default(0)
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  post               Post                @relation(fields: [postId], references: [id], onDelete: Cascade)
+}
+
+// ==================== SOCIAL ====================
+
+model Follow {
+  id                 String              @id @default(cuid())
+  followerId         String
+  creatorId          String
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  follower           User                @relation(fields: [followerId], references: [id], name: "Follower")
+  creator            User                @relation(fields: [creatorId], references: [id], name: "Creator")
+
+  @@unique([followerId, creatorId])
+}
+
+model Subscription {
+  id                 String              @id @default(cuid())
+  subscriberId       String
+  creatorId          String
+  priceAtSubscription Decimal
+  status             SubscriptionStatus  @default(ACTIVE)
+  currentPeriodStart DateTime
+  currentPeriodEnd   DateTime
+  cancelledAt        DateTime?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  subscriber         User                @relation(fields: [subscriberId], references: [id], name: "Subscriber")
+  creator            User                @relation(fields: [creatorId], references: [id], name: "Creator")
+  payments           SubscriptionPayment[]
+}
+
+model SubscriptionPayment {
+  id                 String              @id @default(cuid())
+  subscriptionId     String
+  paymentId          String?
+  periodStart        DateTime
+  periodEnd          DateTime
+  amount             Decimal
+  status             PaymentStatus       @default(PENDING)
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  subscription       Subscription        @relation(fields: [subscriptionId], references: [id])
+  payment            Payment?            @relation(fields: [paymentId], references: [id])
+}
+
+// ==================== ENGAGEMENT ====================
+
+model Comment {
+  id                 String              @id @default(cuid())
+  userId             String
+  postId             String
+  parentCommentId    String?
+  text               String
+  isDeleted          Boolean             @default(false)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+  post               Post                @relation(fields: [postId], references: [id], onDelete: Cascade)
+  parent             Comment?            @relation(fields: [parentCommentId], references: [id], onDelete: Cascade)
+  replies            Comment[]           @relation("parent")
+}
+
+model Like {
+  id                 String              @id @default(cuid())
+  userId             String
+  postId             String
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+  post               Post                @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId])
+}
+
+model Review {
+  id                 String              @id @default(cuid())
+  reviewerId         String
+  reviewableType     ReviewableType
+  reviewableId       String
+  rating             Int
+  text               String?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  reviewer           User                @relation(fields: [reviewerId], references: [id])
+}
+
+// ==================== MESSAGING ====================
+
+model Conversation {
+  id                 String              @id @default(cuid())
+  buyerId            String
+  creatorId          String
+  lastMessageAt      DateTime?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  buyer              User                @relation(fields: [buyerId], references: [id])
+  creator            User                @relation(fields: [creatorId], references: [id])
+  messages           Message[]
+
+  @@unique([buyerId, creatorId])
+}
+
+model Message {
+  id                 String              @id @default(cuid())
+  conversationId     String
+  senderId           String
+  contentText        String?
+  attachments        Json?
+  isRead             Boolean             @default(false)
+  readAt             DateTime?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  conversation       Conversation        @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender             User                @relation(fields: [senderId], references: [id], name: "Sender")
+}
+
+// ==================== FINANCIAL ====================
+
+model Purchase {
+  id                 String              @id @default(cuid())
+  buyerId            String
+  productId          String?
+  paymentId          String?
+  pricePaid          Decimal
+  buyerFee           Decimal
+  creatorCommission  Decimal
+  couponId           String?
+  refundStatus       RefundStatus        @default(NONE)
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  buyer              User                @relation(fields: [buyerId], references: [id])
+  product            Product?            @relation(fields: [productId], references: [id])
+  payment            Payment?            @relation(fields: [paymentId], references: [id])
+  coupon             Coupon?             @relation(fields: [couponId], references: [id])
+  dispute            Dispute?
+}
+
+model Payment {
+  id                 String              @id @default(cuid())
+  userId             String
+  amount             Decimal
+  currency           String              @default("ETB")
+  gateway            PaymentGateway
+  gatewayReference   String?
+  status             PaymentStatus       @default(INITIATED)
+  paymentType        PaymentType
+  metadata           Json?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+  subscriptionPayment SubscriptionPayment?
+  verificationPayment VerificationRequest?
+}
+
+model Wallet {
+  id                 String              @id @default(cuid())
+  userId             String              @unique
+  availableBalance   Decimal             @default(0)
+  pendingBalance     Decimal             @default(0)
+  totalEarned        Decimal             @default(0)
+  totalWithdrawn     Decimal             @default(0)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+  transactions       WalletTransaction[]
+  withdrawals        WithdrawalRequest[]
+}
+
+model WalletTransaction {
+  id                 String              @id @default(cuid())
+  walletId           String
+  type               WalletTransactionType
+  direction          TransactionDirection
+  amount             Decimal
+  balanceAfter       Decimal?
+  referenceType      String?
+  referenceId        String?
+  description        String?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  wallet             Wallet              @relation(fields: [walletId], references: [id])
+}
+
+model WithdrawalRequest {
+  id                 String              @id @default(cuid())
+  walletId           String
+  amount             Decimal
+  bankAccountId      String?
+  status             WithdrawalStatus    @default(PENDING)
+  adminId            String?
+  bankReference      String?
+  rejectionReason    String?
+  requestedAt        DateTime            @default(now())
+  processedAt        DateTime?
+
+  // Relations
+  wallet             Wallet              @relation(fields: [walletId], references: [id])
+  bankAccount        BankAccount?        @relation(fields: [bankAccountId], references: [id])
+  admin              User?               @relation(fields: [adminId], references: [id])
+}
+
+model BankAccount {
+  id                 String              @id @default(cuid())
+  userId             String
+  bankName           String
+  accountNumberEncrypted String
+  accountHolderName  String
+  isActive           Boolean             @default(true)
+  isApproved         Boolean             @default(false)
+  approvedAt         DateTime?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+  withdrawals        WithdrawalRequest[]
+}
+
+model Coupon {
+  id                 String              @id @default(cuid())
+  creatorId          String?
+  code               String
+  discountType       DiscountType
+  discountValue      Decimal
+  appliesTo          AppliesTo           @default(ALL)
+  productIds         Json?
+  usageLimit         Int                 @default(0)
+  perUserLimit       Int                 @default(1)
+  usageCount         Int                 @default(0)
+  minimumPurchase    Decimal?
+  expiresAt          DateTime?
+  isPlatformCoupon   Boolean             @default(false)
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  creator            User?               @relation(fields: [creatorId], references: [id])
+  redemptions        CouponRedemption[]
+  purchases          Purchase[]
+}
+
+model CouponRedemption {
+  id                 String              @id @default(cuid())
+  couponId           String
+  userId             String
+  purchaseId         String?
+  discountAmount     Decimal
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  coupon             Coupon              @relation(fields: [couponId], references: [id])
+  user               User                @relation(fields: [userId], references: [id])
+  purchase           Purchase?           @relation(fields: [purchaseId], references: [id])
+}
+
+// ==================== TRUST & SAFETY ====================
+
+model Report {
+  id                 String              @id @default(cuid())
+  reporterId         String
+  reportableType     String
+  reportableId       String
+  category           ReportCategory
+  description        String?
+  evidence           Json?
+  status             ReportStatus        @default(PENDING)
+  resolution         String?
+  reviewedBy         String?
+  reviewedAt         DateTime?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  reporter           User                @relation(fields: [reporterId], references: [id])
+  reviewer           User?               @relation(fields: [reviewedBy], references: [id])
+}
+
+model Dispute {
+  id                 String              @id @default(cuid())
+  buyerId            String
+  creatorId          String
+  disputableType     DisputableType
+  disputableId       String
+  category           DisputeCategory
+  description        String
+  evidence           Json?
+  status             DisputeStatus       @default(OPEN)
+  buyerResponse      String?
+  creatorResponse    String?
+  creatorEvidence    Json?
+  resolution         String?
+  resolvedBy         String?
+  resolvedAt         DateTime?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  buyer              User                @relation(fields: [buyerId], references: [id])
+  creator            User                @relation(fields: [creatorId], references: [id])
+  resolver           User?               @relation(fields: [resolvedBy], references: [id])
+}
+
+model Appeal {
+  id                 String              @id @default(cuid())
+  userId             String
+  decisionType       AppealDecisionType
+  decisionReferenceId String
+  reason             String
+  evidence           Json?
+  status             AppealStatus        @default(PENDING)
+  reviewedBy         String?
+  reviewedAt         DateTime?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+  reviewer           User?               @relation(fields: [reviewedBy], references: [id])
+}
+
+model VerificationRequest {
+  id                 String              @id @default(cuid())
+  userId             String
+  profilePhotoRef    String
+  selfiePhotoRef     String
+  requestedUsername  String
+  paymentId          String?
+  status             VerificationStatus  @default(PENDING)
+  rejectionReason    String?
+  reviewedBy         String?
+  reviewedAt         DateTime?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+  payment            Payment?            @relation(fields: [paymentId], references: [id])
+  reviewer           User?               @relation(fields: [reviewedBy], references: [id])
+}
+
+// ==================== SYSTEM ====================
+
+model Notification {
+  id                 String              @id @default(cuid())
+  userId             String
+  type               String
+  title              String
+  body               String
+  data               Json?
+  channel            NotificationChannel  @default(BOTH)
+  isRead             Boolean             @default(false)
+  readAt             DateTime?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+}
+
+model AuditLog {
+  id                 String              @id @default(cuid())
+  eventType          String
+  actorId            String?
+  actorType          String?
+  targetType         String?
+  targetId           String?
+  action             String?
+  details            Json?
+  ipAddress          String?
+  userAgent          String?
+  createdAt          DateTime            @default(now())
+}
+
+model PlatformSetting {
+  id                 String              @id @default(cuid())
+  key                String              @unique
+  value              String
+  valueType          String              @default("string")
+  description        String?
+  updatedBy          String?
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  updater            User?               @relation(fields: [updatedBy], references: [id])
+}
+
+model Block {
+  id                 String              @id @default(cuid())
+  blockerId          String
+  blockedId          String
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  blocker            User                @relation(fields: [blockerId], references: [id], name: "Blocker")
+  blocked            User                @relation(fields: [blockedId], references: [id], name: "Blocked")
+
+  @@unique([blockerId, blockedId])
+}
+
+// ==================== LIVESTREAM ====================
+
+model LiveStream {
+  id                 String              @id @default(cuid())
+  creatorId          String
+  streamKey          String              @unique
+  title              String?
+  visibility         PostVisibility      @default(PUBLIC)
+  status             LiveStreamStatus    @default(IDLE)
+  viewerCount        Int                 @default(0)
+  startedAt          DateTime?
+  endedAt            DateTime?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  creator            User                @relation(fields: [creatorId], references: [id])
+  viewers            LiveStreamViewer[]
+  chatMessages       LiveChatMessage[]
+}
+
+model LiveStreamViewer {
+  id                 String              @id @default(cuid())
+  streamId           String
+  viewerId           String
+  joinedAt           DateTime            @default(now())
+  leftAt             DateTime?
+
+  // Relations
+  stream             LiveStream          @relation(fields: [streamId], references: [id], onDelete: Cascade)
+  viewer             User                @relation(fields: [viewerId], references: [id])
+}
+
+model LiveChatMessage {
+  id                 String              @id @default(cuid())
+  streamId           String
+  userId             String
+  message            String
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  stream             LiveStream          @relation(fields: [streamId], references: [id], onDelete: Cascade)
+  user               User                @relation(fields: [userId], references: [id])
+}
+
+// ==================== ENUMS ====================
+
+enum Role {
+  BUYER
+  CREATOR
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  PENDING_VERIFICATION
+  VERIFICATION_REJECTED
+  SUSPENDED
+  BANNED
+  DEACTIVATED
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ProductStatus {
+  DRAFT
+  PUBLISHED
+  UNLISTED
+  ARCHIVED
+  SUSPENDED
+}
+
+enum ServiceStatus {
+  DRAFT
+  PUBLISHED
+  PAUSED
+  ARCHIVED
+  SUSPENDED
+}
+
+enum ServiceRequestStatus {
+  PENDING
+  IN_PROGRESS
+  DELIVERED
+  REVISION_REQUESTED
+  COMPLETED
+  DECLINED
+  CANCELLED
+  DISPUTED
+  EXPIRED
+}
+
+enum PostVisibility {
+  PUBLIC
+  SUBSCRIBERS_ONLY
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELLED
+  EXPIRED
+  GRACE_PERIOD
+}
+
+enum PaymentStatus {
+  INITIATED
+  PENDING
+  PROCESSING
+  SUCCESS
+  FAILED
+  EXPIRED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum PaymentGateway {
+  TELEBIRR
+  CBE
+  CHAPA
+  WISE
+}
+
+enum PaymentType {
+  PRODUCT
+  SERVICE
+  SUBSCRIPTION
+  VERIFICATION
+  WITHDRAWAL
+}
+
+enum WalletTransactionType {
+  PRODUCT_SALE
+  SERVICE_SALE
+  SERVICE_COMPLETED
+  SUBSCRIPTION_PAYMENT
+  WITHDRAWAL
+  REFUND_DEDUCTION
+  ADMIN_CREDIT
+  ADMIN_DEBIT
+}
+
+enum TransactionDirection {
+  CREDIT
+  DEBIT
+}
+
+enum WithdrawalStatus {
+  PENDING
+  APPROVED
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+enum RefundStatus {
+  NONE
+  PENDING
+  PROCESSED
+  REJECTED
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED
+}
+
+enum AppliesTo {
+  ALL
+  SPECIFIC
+}
+
+enum ReportCategory {
+  INAPPROPRIATE
+  COPYRIGHT
+  SPAM
+  FRAUD
+  HATE_SPEECH
+  HARASSMENT
+  MISINFORMATION
+  UNDERAGE
+  OTHER
+}
+
+enum ReportStatus {
+  PENDING
+  REVIEWED
+}
+
+enum DisputableType {
+  PURCHASE
+  SERVICE_REQUEST
+}
+
+enum DisputeCategory {
+  PRODUCT_NOT_AS_DESCRIBED
+  PRODUCT_CORRUPTED
+  PRODUCT_PLAGIARIZED
+  SERVICE_NOT_DELIVERED
+  SERVICE_QUALITY
+  CREATOR_UNRESPONSIVE
+  FRAUDULENT
+  OTHER
+}
+
+enum DisputeStatus {
+  OPEN
+  CREATOR_RESPONDED
+  UNDER_REVIEW
+  RESOLVED_BUYER_WINS
+  RESOLVED_CREATOR_WINS
+  RESOLVED_COMPROMISE
+  WITHDRAWN
+  ESCALATED
+}
+
+enum AppealDecisionType {
+  SUSPENSION
+  BAN
+  CONTENT_REMOVAL
+  DISPUTE
+}
+
+enum AppealStatus {
+  PENDING
+  GRANTED
+  DENIED
+}
+
+enum NotificationChannel {
+  TELEGRAM
+  WEB
+  BOTH
+}
+
+enum ReviewableType {
+  PRODUCT
+  SERVICE
+}
+
+enum LiveStreamStatus {
+  IDLE
+  LIVE
+  ENDED
+}

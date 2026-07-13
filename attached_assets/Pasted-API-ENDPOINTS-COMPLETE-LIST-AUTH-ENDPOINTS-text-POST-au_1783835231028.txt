@@ -1,0 +1,195 @@
+API ENDPOINTS (COMPLETE LIST):
+AUTH ENDPOINTS:
+
+text
+POST   /auth/telegram          - Login with Telegram
+POST   /auth/refresh           - Refresh JWT token
+POST   /auth/logout            - Logout
+GET    /auth/me                - Get current user
+USER ENDPOINTS:
+
+text
+GET    /users/{id}             - Get user profile
+PATCH  /users/me               - Update profile
+POST   /users/me/deactivate    - Deactivate account
+POST   /users/me/reactivate    - Reactivate account
+GET    /users/me/data-export   - Export all data
+STOREFRONT ENDPOINTS:
+
+text
+GET    /storefronts/{username} - Get public storefront
+PATCH  /storefronts/me         - Update storefront
+POST   /storefronts/me/vacation - Toggle vacation mode
+GET    /storefronts/{username}/products - List products
+GET    /storefronts/{username}/services - List services
+GET    /storefronts/{username}/posts - List posts
+GET    /storefronts/{username}/reviews - List reviews
+PRODUCT ENDPOINTS:
+
+text
+POST   /products               - Create product
+GET    /products/{id}          - Get product detail
+PATCH  /products/{id}          - Update product
+DELETE /products/{id}          - Archive product
+POST   /products/{id}/publish  - Publish product
+POST   /products/{id}/files    - Upload file
+DELETE /products/{id}/files/{file_id} - Remove file
+GET    /products/{id}/files    - List files (purchased users)
+GET    /products/{id}/files/{file_id}/download - Download file
+SERVICE ENDPOINTS:
+
+text
+POST   /services               - Create service
+GET    /services/{id}          - Get service detail
+PATCH  /services/{id}          - Update service
+DELETE /services/{id}          - Archive service
+POST   /services/{id}/request  - Request service
+GET    /service-requests       - List requests
+GET    /service-requests/{id}  - Get request detail
+POST   /service-requests/{id}/accept - Accept request
+POST   /service-requests/{id}/decline - Decline request
+POST   /service-requests/{id}/deliver - Mark delivered
+POST   /service-requests/{id}/complete - Accept delivery
+POST   /service-requests/{id}/revision - Request revision
+POST   /service-requests/{id}/cancel - Cancel request
+POST ENDPOINTS:
+
+text
+POST   /posts                  - Create post
+GET    /posts/{id}             - Get post detail
+PATCH  /posts/{id}             - Edit post
+DELETE /posts/{id}             - Delete post
+GET    /feed                   - Get feed (followed creators)
+SUBSCRIPTION ENDPOINTS:
+
+text
+GET    /subscriptions/me       - List own subscriptions
+POST   /subscriptions          - Subscribe to creator
+DELETE /subscriptions/{id}     - Cancel subscription
+GET    /creators/me/subscribers - List own subscribers
+PATCH  /creators/me/subscription-settings - Update settings
+FOLLOWER ENDPOINTS:
+
+text
+POST   /follows/{creator_id}   - Follow creator
+DELETE /follows/{creator_id}   - Unfollow creator
+GET    /follows/me             - List creators I follow
+GET    /creators/me/followers  - List my followers
+POST   /blocks/{user_id}       - Block user
+DELETE /blocks/{user_id}       - Unblock user
+PAYMENT ENDPOINTS:
+
+text
+POST   /checkout/product/{id}  - Initiate product purchase
+POST   /checkout/service/{id}  - Initiate service purchase
+POST   /checkout/subscription/{creator_id} - Initiate subscription
+POST   /checkout/{id}/apply-coupon - Apply coupon
+GET    /checkout/{id}/status   - Check payment status
+POST   /payments/{reference}/proof - Submit payment proof
+POST   /webhooks/sms           - SMS webhook from Telegram
+POST   /webhooks/admin-approve - Admin approves payment
+WALLET ENDPOINTS:
+
+text
+GET    /wallet                 - Get wallet balance
+GET    /wallet/transactions    - List transactions
+GET    /wallet/statement       - Generate statement
+POST   /withdrawals            - Request withdrawal
+GET    /withdrawals            - List withdrawals
+DELETE /withdrawals/{id}       - Cancel withdrawal
+GET    /bank-account           - Get bank account
+PUT    /bank-account           - Update bank account
+MESSAGING ENDPOINTS:
+
+text
+GET    /conversations          - List conversations
+GET    /conversations/{id}/messages - Get messages
+POST   /conversations/{id}/messages - Send message
+POST   /conversations/{id}/read - Mark as read
+WebSocket: wss://api.sera.com/ws/messaging
+COMMENT & LIKE ENDPOINTS:
+
+text
+GET    /posts/{id}/comments    - List comments
+POST   /posts/{id}/comments    - Add comment
+DELETE /comments/{id}          - Delete comment
+POST   /comments/{id}/report   - Report comment
+POST   /posts/{id}/like        - Like post
+DELETE /posts/{id}/like        - Unlike post
+REVIEW ENDPOINTS:
+
+text
+POST   /products/{id}/reviews  - Submit review
+GET    /products/{id}/reviews  - List reviews
+POST   /services/{id}/reviews  - Submit service review
+DISCOVERY ENDPOINTS:
+
+text
+GET    /discover/trending      - Trending products
+GET    /discover/featured      - Featured creators
+GET    /discover/staff-picks   - Staff picks
+GET    /discover/new           - New arrivals
+GET    /search                 - Search
+GET    /categories             - List categories
+GET    /categories/{slug}/products - Products in category
+NOTIFICATION ENDPOINTS:
+
+text
+GET    /notifications          - List notifications
+POST   /notifications/read-all - Mark all read
+POST   /notifications/{id}/read - Mark single read
+GET    /notifications/preferences - Get preferences
+PATCH  /notifications/preferences - Update preferences
+WebSocket: wss://api.sera.com/ws/notifications
+REPORT & DISPUTE ENDPOINTS:
+
+text
+POST   /reports                - Submit report
+POST   /disputes               - Open dispute
+GET    /disputes/{id}          - Get dispute detail
+POST   /disputes/{id}/respond  - Creator responds
+POST   /disputes/{id}/withdraw - Buyer withdraws
+POST   /appeals                - Submit appeal
+GET    /appeals/{id}           - Get appeal status
+ANALYTICS ENDPOINTS:
+
+text
+GET    /analytics/revenue      - Revenue analytics
+GET    /analytics/sales        - Sales analytics
+GET    /analytics/audience     - Audience analytics
+GET    /analytics/engagement   - Engagement analytics
+GET    /analytics/top-products - Top products
+ADMIN ENDPOINTS:
+
+text
+GET    /admin/users            - List all users
+GET    /admin/users/{id}       - User detail
+POST   /admin/users/{id}/suspend - Suspend user
+POST   /admin/users/{id}/ban   - Ban user
+POST   /admin/users/{id}/restore - Restore user
+POST   /admin/users/{id}/reverify - Request re-verification
+GET    /admin/verification     - Verification queue
+POST   /admin/verification/{id}/approve - Approve verification
+POST   /admin/verification/{id}/reject - Reject verification
+GET    /admin/moderation       - Moderation queue
+POST   /admin/moderation/{id}/action - Moderation action
+GET    /admin/withdrawals      - Withdrawal queue
+POST   /admin/withdrawals/{id}/approve - Approve withdrawal
+POST   /admin/withdrawals/{id}/reject - Reject withdrawal
+POST   /admin/withdrawals/{id}/complete - Mark completed
+GET    /admin/disputes         - Disputes list
+POST   /admin/disputes/{id}/resolve - Resolve dispute
+GET    /admin/appeals          - Appeals list
+POST   /admin/appeals/{id}/decide - Decide appeal
+GET    /admin/analytics        - Platform analytics
+GET    /admin/audit-logs       - Audit logs
+GET    /admin/health           - System health
+GET    /admin/settings         - Platform settings
+PATCH  /admin/settings         - Update settings
+POST   /admin/wallet/{user_id}/adjust - Adjust wallet
+GET    /admin/categories       - List categories
+POST   /admin/categories       - Create category
+PATCH  /admin/categories/{id}  - Update category
+GET    /admin/featured         - Get featured content
+PUT    /admin/featured         - Update featured content
+POST   /admin/promos           - Create platform promo

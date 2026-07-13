@@ -1,0 +1,139 @@
+BOT FLOW 9: SERVICE REQUESTS
+Creator receives notification:
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📋 New service request from {buyer}!                      │
+│                                                             │
+│  Service: {service_name} ({price} ETB)                     │
+│  Brief: "{brief_preview}"                                   │
+│  Deadline: 48 hours to respond                             │
+│                                                             │
+│  [👀 View Request]                                         │
+└─────────────────────────────────────────────────────────────┘
+Creator views request:
+
+text
+User taps [👀 View Request] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📋 Service Request                                        │
+│                                                             │
+│  👤 From: {buyer}                                           │
+│  🔧 Service: {service_name} ({price} ETB)                  │
+│  📝 Brief: "{full_brief}"                                   │
+│  📎 References: {count} images                              │
+│                                                             │
+│  ⏰ Respond within: {hours_left} hours                     │
+│                                                             │
+│  [✅ Accept]  [❌ Decline]  [💬 Message Buyer]             │
+│  [🔙 Back]  [🏠 Menu]                                     │
+└─────────────────────────────────────────────────────────────┘
+Creator accepts:
+
+text
+User taps [✅ Accept] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  ✅ Request accepted!                                      │
+│                                                             │
+│  Buyer has been notified.                                   │
+│  Deadline: {delivery_date}                                  │
+│                                                             │
+│  [📤 Mark Delivered]  [💬 Message]  [🏠 Menu]             │
+└─────────────────────────────────────────────────────────────┘
+Creator delivers:
+
+text
+User taps [📤 Mark Delivered] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📤 Deliver Service                                        │
+│                                                             │
+│  Upload delivery files:                                    │
+│  [📤 Upload Files]  [📤 Upload Files]                     │
+│                                                             │
+│  Message:                                                   │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [Type message...]                                 │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  Uploaded:                                                  │
+│  ✅ {file1} ({size})                                        │
+│                                                             │
+│  [✅ Mark Delivered]  [🔙 Back]                            │
+└─────────────────────────────────────────────────────────────┘
+BOT FLOW 10: LIVESTREAM (1-TAP)
+Creator starts livestream:
+
+text
+User taps [🎥 Go Live] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🎥 Go Live                                                │
+│                                                             │
+│  📱 Camera access required                                  │
+│  🎤 Microphone access required                              │
+│                                                             │
+│  Stream Title (optional):                                   │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [Type title...]                                   │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  [✅ Start Stream]  [❌ Cancel]                            │
+└─────────────────────────────────────────────────────────────┘
+Live stream active:
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🔴 YOU'RE LIVE!                                          │
+│                                                             │
+│  👁️ {viewers} viewers                                      │
+│  ⏱️ {duration}                                             │
+│  💬 {messages} messages                                    │
+│                                                             │
+│  Share:                                                     │
+│  [📤 Share Link]  [💬 View Chat]                           │
+│  [🔴 End Stream]  [🏠 Menu]                                │
+└─────────────────────────────────────────────────────────────┘
+⚙️ PART 3: BACKEND API — COMPLETE BUILD
+FILE STRUCTURE:
+text
+backend/
+├── __init__.py
+├── main.py
+├── config.py
+├── database.py
+├── models/
+│   ├── __init__.py
+│   ├── user.py
+│   ├── product.py
+│   ├── service.py
+│   ├── post.py
+│   ├── subscription.py
+│   ├── payment.py
+│   ├── wallet.py
+│   └── dispute.py
+├── routes/
+│   ├── __init__.py
+│   ├── auth.py
+│   ├── users.py
+│   ├── products.py
+│   ├── services.py
+│   ├── posts.py
+│   ├── payments.py
+│   ├── wallet.py
+│   ├── admin.py
+│   └── webhooks.py
+├── schemas/
+│   ├── __init__.py
+│   └── ...py
+├── middleware/
+│   ├── __init__.py
+│   ├── auth.py
+│   └── rate_limit.py
+└── requirements.txt

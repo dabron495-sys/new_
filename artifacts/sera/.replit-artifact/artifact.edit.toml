@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "SABA — Ethiopian Creator Platform"
+version = "1.0.0"
+id = "artifacts/sera"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18395
+
+[services.development]
+run = "pnpm --filter @workspace/sera run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sera", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/sera/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18395"
+BASE_PATH = "/"

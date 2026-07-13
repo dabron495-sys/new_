@@ -1,0 +1,2 @@
+- [SABA (formerly SERA) project setup](sera-project.md) — Express 5 params/Orval hook gotchas, SERA→SABA rebrand scope decision, admin/audit/payment architecture
+- [Re-registering orphaned artifacts](reimport-artifact-registration.md) — when artifact.toml files exist on disk but `listArtifacts()`/workflows are empty (e.g. after a zip re-import), re-run each through `verifyAndReplaceArtifactToml` to restore platform registration and managed workflows.

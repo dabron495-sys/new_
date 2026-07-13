@@ -1,0 +1,173 @@
+BOT FLOW 1: /start — REGISTRATION
+Step 1: Welcome
+
+text
+User sends /start → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🎨 SERA                                                  │
+│                                                             │
+│  The easiest place for Ethiopian creators to build         │
+│  an audience and earn money from digital content.          │
+│                                                             │
+│  [🚀 Get Started]  [ℹ️ Learn More]                         │
+└─────────────────────────────────────────────────────────────┘
+
+Logic:
+- Check if user exists in database
+- If YES → Show main menu
+- If NO → Show welcome message
+Step 2: Terms of Service
+
+text
+User taps [🚀 Get Started] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📋 Terms of Service                                       │
+│                                                             │
+│  Before we begin, please review:                           │
+│  • Terms of Service                                        │
+│  • Privacy Policy                                          │
+│                                                             │
+│  [📖 Read Terms]  [📖 Read Privacy]                       │
+│  [✅ I Agree]  [❌ Cancel]                                 │
+└─────────────────────────────────────────────────────────────┘
+
+Logic:
+- Store ToS acceptance timestamp
+- If Cancel → Back to welcome
+- If Agree → Next step
+Step 3: Age Verification
+
+text
+User taps [✅ I Agree] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🎂 Age Verification                                       │
+│                                                             │
+│  How old are you?                                          │
+│                                                             │
+│  [16 or older]  [Under 16]                                 │
+└─────────────────────────────────────────────────────────────┘
+
+Logic:
+- If Under 16 → "Sorry, you must be at least 16. Come back when you're older! 🎂"
+- If 16+ → Create account
+Step 4: Account Creation (AUTO)
+
+text
+System creates account using Telegram data:
+- telegram_id
+- first_name
+- last_name
+- username (if available)
+- profile_photo_url
+
+Account state: ACTIVE
+Role: BUYER
+Step 5: Welcome to Sera
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🎉 Welcome to Sera, {first_name}!                        │
+│                                                             │
+│  Your account is ready!                                    │
+│                                                             │
+│  [🔍 Explore]  [🏪 Become a Creator]                       │
+│  [⚙️ Settings]                                             │
+└─────────────────────────────────────────────────────────────┘
+BOT FLOW 2: MAIN MENU
+Buyer Main Menu (Persistent Reply Keyboard):
+
+text
+┌─────────────────┬─────────────────┐
+│ 🔍 Explore      │ 📚 My Library   │
+├─────────────────┼─────────────────┤
+│ 💬 Messages     │ 🔔 Notifications│
+├─────────────────┼─────────────────┤
+│ 👤 My Profile   │ ⚙️ Settings     │
+├─────────────────┴─────────────────┤
+│        🏪 Become a Creator        │
+└───────────────────────────────────┘
+Creator Main Menu (Persistent Reply Keyboard):
+
+text
+┌─────────────────┬─────────────────┐
+│ 🔍 Explore      │ 📚 My Library   │
+├─────────────────┼─────────────────┤
+│ 🏪 My Store     │ 💰 Wallet       │
+├─────────────────┼─────────────────┤
+│ 📊 Analytics    │ 💬 Messages     │
+├─────────────────┼─────────────────┤
+│ ✍️ Create Post  │ ⚙️ Settings     │
+└─────────────────┴─────────────────┘
+Logic for Menu:
+
+Check user role from database
+
+Show appropriate keyboard
+
+Each button triggers specific handler
+
+BOT FLOW 3: EXPLORE
+text
+User taps [🔍 Explore] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🔍 Explore                                               │
+│                                                             │
+│  What would you like to find?                              │
+│                                                             │
+│  [🔥 Trending]  [⭐ Staff Picks]                           │
+│  [📂 Categories]  [🌟 Top Creators]                       │
+│  [🆕 New Arrivals]  [🔍 Search]                           │
+│                                                             │
+│  [🏠 Main Menu]                                            │
+└─────────────────────────────────────────────────────────────┘
+
+[🔥 Trending] → Show products with most purchases in last 7 days
+[⭐ Staff Picks] → Show admin-curated products
+[📂 Categories] → Show all categories
+[🌟 Top Creators] → Show creators with most followers
+[🆕 New Arrivals] → Show recently published products
+[🔍 Search] → Ask user to type search query
+[📂 Categories] Sub-flow:
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📂 Categories                                             │
+│                                                             │
+│  [📚 Education]  [💼 Business]  [🎨 Design]               │
+│  [📸 Photography] [🎵 Music]  [💻 Software]               │
+│  [✍️ Writing]   [🖼️ Art]    [🎬 Video]                   │
+│  [📄 Templates]  [🤖 AI Resources] [📦 Other]             │
+│                                                             │
+│  [🏠 Main Menu]                                            │
+└─────────────────────────────────────────────────────────────┘
+
+User taps category → Show products in that category
+[🔍 Search] Sub-flow:
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🔍 Search                                                │
+│                                                             │
+│  What are you looking for?                                 │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [Type your query...]                              │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  Popular searches:                                         │
+│  [📸 Photography]  [🎨 Design]  [💻 Software]            │
+│                                                             │
+│  [🔍 Search]  [🏠 Menu]                                   │
+└─────────────────────────────────────────────────────────────┘
+
+User types query → Show results (products, creators, services)

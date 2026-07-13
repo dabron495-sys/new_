@@ -1,0 +1,53 @@
+[[pages]]
+path = "/preview/__mockup/preview/saba-landing/Monolith"
+screenshotTimestamp = "2026-07-12T06:14:21.763Z"
+
+[pages.screenshotAssetRef]
+replId = "33b1c328-2d0a-43cb-aafb-ed3b9dbfdf52"
+kind = 2
+id = "019f54f6-58d4-7754-8dc3-0097d4018d2f"
+
+[[pages]]
+path = "/preview/__mockup/preview/saba-landing/Depth"
+screenshotTimestamp = "2026-07-12T06:14:22.959Z"
+
+[pages.screenshotAssetRef]
+replId = "33b1c328-2d0a-43cb-aafb-ed3b9dbfdf52"
+kind = 2
+id = "019f54f6-6562-7261-8dbb-880c43c53e4f"
+
+[[pages]]
+path = "/preview/__mockup/preview/saba-landing/Ghost"
+screenshotTimestamp = "2026-07-12T06:14:24.093Z"
+
+[pages.screenshotAssetRef]
+replId = "33b1c328-2d0a-43cb-aafb-ed3b9dbfdf52"
+kind = 2
+id = "019f54f6-6a10-72f9-883f-a7b5b625781d"
+
+[[pages]]
+path = "/preview/saba-landing/Monolith"
+screenshotTimestamp = "2026-07-12T06:16:20.230Z"
+
+[pages.screenshotAssetRef]
+replId = "33b1c328-2d0a-43cb-aafb-ed3b9dbfdf52"
+kind = 2
+id = "019f54f8-2a7a-73aa-8dba-c7bd920860cf"
+
+[[pages]]
+path = "/preview/saba-landing/Depth"
+screenshotTimestamp = "2026-07-12T06:16:22.255Z"
+
+[pages.screenshotAssetRef]
+replId = "33b1c328-2d0a-43cb-aafb-ed3b9dbfdf52"
+kind = 2
+id = "019f54f8-343f-7444-827c-66f430a574ba"
+
+[[pages]]
+path = "/preview/saba-landing/Ghost"
+screenshotTimestamp = "2026-07-12T06:16:24.517Z"
+
+[pages.screenshotAssetRef]
+replId = "33b1c328-2d0a-43cb-aafb-ed3b9dbfdf52"
+kind = 2
+id = "019f54f8-3c16-71a9-91ee-977bc0b11f5e"

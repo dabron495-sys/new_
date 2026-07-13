@@ -1,0 +1,2331 @@
+## 🚨 EXTREME DETAIL BUILD — COMPLETE SERA PLATFORM
+
+### ⚠️ CRITICAL: BUILD EVERYTHING FROM THIS PROMPT
+
+You are building the COMPLETE SERA platform. All 21 chunks of the specification must be implemented.
+
+**NO shortcuts. NO placeholders. NO "TODO" comments. EVERYTHING must work.**
+
+---
+
+## 📋 WHAT'S ALREADY BUILT (DO NOT TOUCH):
+
+1. Project structure (frontend/ + backend/)
+2. Next.js setup with TypeScript + Tailwind
+3. FastAPI setup with Prisma
+4. Basic authentication (JWT)
+5. Landing page (needs redesign)
+
+---
+
+## 🎨 PART 1: REDESIGN FRONTEND TO LINEAR-STYLE
+
+### MANDATORY DESIGN SYSTEM:
+
+**COLORS (STRICT — NO EXCEPTIONS):**
+Primary: #4F46E5 (Indigo)
+Primary Hover: #4338CA
+Primary Light: #EEF2FF
+Background: #FAFAFA
+Surface: #FFFFFF
+Text Primary: #111827 (Almost black)
+Text Secondary: #6B7280 (Gray)
+Text Muted: #9CA3AF (Light gray)
+Border: #E5E7EB (Light gray)
+Success: #059669
+Error: #DC2626
+Warning: #D97706
+
+text
+
+**TYPOGRAPHY:**
+Font: Inter (Google Fonts — MUST IMPORT)
+Headings:
+h1: 32px, font-weight: 600, line-height: 1.2
+h2: 24px, font-weight: 600, line-height: 1.3
+h3: 18px, font-weight: 500, line-height: 1.4
+Body: 14px, font-weight: 400, line-height: 1.5
+Small: 12px, font-weight: 400, line-height: 1.5
+
+text
+
+**COMPONENT STYLES:**
+
+**Button Primary:**
+```css
+background: #4F46E5;
+color: #FFFFFF;
+padding: 10px 24px;
+border-radius: 8px;
+font-weight: 500;
+font-size: 14px;
+transition: all 0.2s;
+hover: background: #4338CA;
+disabled: opacity: 0.5;
+Button Secondary:
+
+css
+background: transparent;
+color: #111827;
+padding: 10px 24px;
+border-radius: 8px;
+border: 1px solid #E5E7EB;
+font-weight: 500;
+font-size: 14px;
+transition: all 0.2s;
+hover: background: #F9FAFB;
+Card:
+
+css
+background: #FFFFFF;
+border: 1px solid #E5E7EB;
+border-radius: 12px;
+padding: 24px;
+box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+Input:
+
+css
+border: 1px solid #E5E7EB;
+border-radius: 8px;
+padding: 10px 16px;
+font-size: 14px;
+focus: ring-2 ring-[#4F46E5];
+focus: border-transparent;
+outline: none;
+WHAT TO REMOVE:
+❌ ALL gradients (bg-gradient-*)
+
+❌ ALL heavy shadows (shadow-lg, shadow-2xl, shadow-xl)
+
+❌ ALL rounded-full (use rounded-lg max)
+
+❌ ALL blue-600, purple-600 (use #4F46E5)
+
+❌ ALL emoji icons (use Lucide Icons)
+
+WHAT TO ADD:
+✅ bg-[#FAFAFA] for page backgrounds
+
+✅ bg-white for cards
+
+✅ text-[#111827] for primary text
+
+✅ text-[#6B7280] for secondary text
+
+✅ shadow-sm for cards
+
+✅ rounded-lg for components
+
+✅ Inter font from Google Fonts
+
+✅ Lucide Icons for all icons
+
+🤖 PART 2: TELEGRAM BOT — COMPLETE BUILD
+FILE STRUCTURE:
+text
+bot/
+├── __init__.py
+├── main.py
+├── config.py
+├── handlers/
+│   ├── __init__.py
+│   ├── start.py
+│   ├── menu.py
+│   ├── explore.py
+│   ├── store.py
+│   ├── wallet.py
+│   ├── posts.py
+│   ├── messages.py
+│   ├── payments.py
+│   ├── verification.py
+│   └── livestream.py
+├── keyboards/
+│   ├── __init__.py
+│   ├── inline.py
+│   └── reply.py
+├── states/
+│   ├── __init__.py
+│   └── fsm.py
+├── utils/
+│   ├── __init__.py
+│   ├── storage.py
+│   └── payments.py
+└── requirements.txt
+BOT REQUIREMENTS:
+1. ALL BUTTONS — RULE:
+Users NEVER type except:
+
+Search queries
+
+Product titles
+
+Post content
+
+Messages
+
+Coupon codes
+
+Custom amounts
+
+2. NO DEAD ENDS — RULE:
+Every screen has: [🔙 Back] or [🏠 Main Menu] or both.
+
+3. CLEAR ERROR MESSAGES — RULE:
+Every error tells user WHAT went wrong and HOW to fix it.
+
+BOT FLOW 1: /start — REGISTRATION
+Step 1: Welcome
+
+text
+User sends /start → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🎨 SERA                                                  │
+│                                                             │
+│  The easiest place for Ethiopian creators to build         │
+│  an audience and earn money from digital content.          │
+│                                                             │
+│  [🚀 Get Started]  [ℹ️ Learn More]                         │
+└─────────────────────────────────────────────────────────────┘
+
+Logic:
+- Check if user exists in database
+- If YES → Show main menu
+- If NO → Show welcome message
+Step 2: Terms of Service
+
+text
+User taps [🚀 Get Started] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📋 Terms of Service                                       │
+│                                                             │
+│  Before we begin, please review:                           │
+│  • Terms of Service                                        │
+│  • Privacy Policy                                          │
+│                                                             │
+│  [📖 Read Terms]  [📖 Read Privacy]                       │
+│  [✅ I Agree]  [❌ Cancel]                                 │
+└─────────────────────────────────────────────────────────────┘
+
+Logic:
+- Store ToS acceptance timestamp
+- If Cancel → Back to welcome
+- If Agree → Next step
+Step 3: Age Verification
+
+text
+User taps [✅ I Agree] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🎂 Age Verification                                       │
+│                                                             │
+│  How old are you?                                          │
+│                                                             │
+│  [16 or older]  [Under 16]                                 │
+└─────────────────────────────────────────────────────────────┘
+
+Logic:
+- If Under 16 → "Sorry, you must be at least 16. Come back when you're older! 🎂"
+- If 16+ → Create account
+Step 4: Account Creation (AUTO)
+
+text
+System creates account using Telegram data:
+- telegram_id
+- first_name
+- last_name
+- username (if available)
+- profile_photo_url
+
+Account state: ACTIVE
+Role: BUYER
+Step 5: Welcome to Sera
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🎉 Welcome to Sera, {first_name}!                        │
+│                                                             │
+│  Your account is ready!                                    │
+│                                                             │
+│  [🔍 Explore]  [🏪 Become a Creator]                       │
+│  [⚙️ Settings]                                             │
+└─────────────────────────────────────────────────────────────┘
+BOT FLOW 2: MAIN MENU
+Buyer Main Menu (Persistent Reply Keyboard):
+
+text
+┌─────────────────┬─────────────────┐
+│ 🔍 Explore      │ 📚 My Library   │
+├─────────────────┼─────────────────┤
+│ 💬 Messages     │ 🔔 Notifications│
+├─────────────────┼─────────────────┤
+│ 👤 My Profile   │ ⚙️ Settings     │
+├─────────────────┴─────────────────┤
+│        🏪 Become a Creator        │
+└───────────────────────────────────┘
+Creator Main Menu (Persistent Reply Keyboard):
+
+text
+┌─────────────────┬─────────────────┐
+│ 🔍 Explore      │ 📚 My Library   │
+├─────────────────┼─────────────────┤
+│ 🏪 My Store     │ 💰 Wallet       │
+├─────────────────┼─────────────────┤
+│ 📊 Analytics    │ 💬 Messages     │
+├─────────────────┼─────────────────┤
+│ ✍️ Create Post  │ ⚙️ Settings     │
+└─────────────────┴─────────────────┘
+Logic for Menu:
+
+Check user role from database
+
+Show appropriate keyboard
+
+Each button triggers specific handler
+
+BOT FLOW 3: EXPLORE
+text
+User taps [🔍 Explore] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🔍 Explore                                               │
+│                                                             │
+│  What would you like to find?                              │
+│                                                             │
+│  [🔥 Trending]  [⭐ Staff Picks]                           │
+│  [📂 Categories]  [🌟 Top Creators]                       │
+│  [🆕 New Arrivals]  [🔍 Search]                           │
+│                                                             │
+│  [🏠 Main Menu]                                            │
+└─────────────────────────────────────────────────────────────┘
+
+[🔥 Trending] → Show products with most purchases in last 7 days
+[⭐ Staff Picks] → Show admin-curated products
+[📂 Categories] → Show all categories
+[🌟 Top Creators] → Show creators with most followers
+[🆕 New Arrivals] → Show recently published products
+[🔍 Search] → Ask user to type search query
+[📂 Categories] Sub-flow:
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📂 Categories                                             │
+│                                                             │
+│  [📚 Education]  [💼 Business]  [🎨 Design]               │
+│  [📸 Photography] [🎵 Music]  [💻 Software]               │
+│  [✍️ Writing]   [🖼️ Art]    [🎬 Video]                   │
+│  [📄 Templates]  [🤖 AI Resources] [📦 Other]             │
+│                                                             │
+│  [🏠 Main Menu]                                            │
+└─────────────────────────────────────────────────────────────┘
+
+User taps category → Show products in that category
+[🔍 Search] Sub-flow:
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🔍 Search                                                │
+│                                                             │
+│  What are you looking for?                                 │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [Type your query...]                              │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  Popular searches:                                         │
+│  [📸 Photography]  [🎨 Design]  [💻 Software]            │
+│                                                             │
+│  [🔍 Search]  [🏠 Menu]                                   │
+└─────────────────────────────────────────────────────────────┘
+
+User types query → Show results (products, creators, services)
+BOT FLOW 4: VIEW PRODUCT
+text
+User taps product → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📦 {Product Title}                                        │
+│  by {Creator} ✅                                           │
+│  📂 {Category} · ⭐ {Rating} ({reviews} reviews)          │
+│  💰 Price: {price} ETB                                     │
+│                                                             │
+│  {Description}                                              │
+│                                                             │
+│  📁 {files_count} files · {total_size} total              │
+│                                                             │
+│  [🛒 Buy Now · {total_with_fee} ETB]                      │
+│  [👤 View Creator]                                         │
+│  [❤️ Follow Creator]  [⚠️ Report]                         │
+│  [🔙 Back]  [🏠 Menu]                                     │
+└─────────────────────────────────────────────────────────────┘
+
+If already purchased:
+┌─────────────────────────────────────────────────────────────┐
+│  📦 {Product Title}                                        │
+│  by {Creator} ✅                                           │
+│                                                             │
+│  [📥 Download]  [⭐ Leave Review]  [💬 Message]           │
+│  [🔙 Back]  [🏠 Menu]                                     │
+└─────────────────────────────────────────────────────────────┘
+BOT FLOW 5: PURCHASE PRODUCT (COMPLETE PAYMENT FLOW)
+Step 1: Checkout
+
+text
+User taps [🛒 Buy Now] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🧾 Checkout                                              │
+│                                                             │
+│  📦 {Product Title}                                        │
+│  💰 Price: {price}.00 ETB                                  │
+│  📋 Service fee (7.5%): +{fee}.00 ETB                     │
+│  ───────────────────────────────────────────────────────── │
+│  💳 Total: {total}.00 ETB                                 │
+│                                                             │
+│  [💳 Pay with Telebirr]  [🏦 Pay with CBE]                │
+│  [🎟️ Enter Coupon]  [❌ Cancel]                           │
+└─────────────────────────────────────────────────────────────┘
+Step 2: Coupon (Optional)
+
+text
+User taps [🎟️ Enter Coupon] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Enter your coupon code:                                   │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [Type coupon code...]                             │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  [✅ Apply]  [❌ Cancel]                                   │
+└─────────────────────────────────────────────────────────────┘
+
+If valid: "✅ Coupon applied! You save {amount} ETB. New total: {new_total} ETB"
+If invalid: "❌ Invalid or expired coupon code. Please try again."
+Step 3: Payment Instructions
+
+text
+User taps [💳 Pay with Telebirr] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  💳 Payment Instructions                                   │
+│                                                             │
+│  Send {total} ETB to:                                      │
+│  📱 Telebirr: 09XX-XXX-XXX                                │
+│  📝 Reference: SERA-{random_code}                         │
+│                                                             │
+│  ⚠️ Include the reference number when sending.            │
+│                                                             │
+│  After payment, tap:                                      │
+│  [✅ I've Paid]  [❌ Cancel Order]                         │
+└─────────────────────────────────────────────────────────────┘
+Step 4: Submit Payment Proof
+
+text
+User taps [✅ I've Paid] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📸 Submit Payment Proof                                   │
+│                                                             │
+│  Upload screenshot:                                        │
+│  [📤 Upload Screenshot]                                    │
+│                                                             │
+│  Transaction ID:                                           │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [Type TXN ID...]                                  │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  [✅ Submit]  [🔙 Back]                                   │
+└─────────────────────────────────────────────────────────────┘
+Step 5: Verification Submitted
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  ⏳ Payment submitted for verification!                    │
+│                                                             │
+│  We'll verify your payment and notify you.                 │
+│                                                             │
+│  [🏠 Menu]                                                 │
+└─────────────────────────────────────────────────────────────┘
+Step 6: Payment Approved (AUTO — after admin approval)
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🎉 Payment confirmed!                                     │
+│                                                             │
+│  📦 Here's your purchase:                                  │
+│  [📎 {file1}]                                              │
+│  [📎 {file2}]                                              │
+│                                                             │
+│  Also available in your web library.                       │
+│                                                             │
+│  [⭐ Rate Product]  [💬 Message Creator]  [🏠 Menu]       │
+└─────────────────────────────────────────────────────────────┘
+BOT FLOW 6: CREATOR — ADD PRODUCT
+Step 1: Title
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📦 New Product                                            │
+│                                                             │
+│  Step 1/5: What's the title? (3-100 chars)                │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [Type title here...]                              │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  [✅ Next]  [❌ Cancel]                                    │
+└─────────────────────────────────────────────────────────────┘
+Step 2: Description
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Step 2/5: Write a description. (10-5000 chars)            │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [Type description here...]                         │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  [✅ Next]  [🔙 Back]  [❌ Cancel]                        │
+└─────────────────────────────────────────────────────────────┘
+Step 3: Category
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Step 3/5: Choose a category:                              │
+│                                                             │
+│  [📚 Education]  [💼 Business]  [🎨 Design]               │
+│  [📸 Photography] [🎵 Music]  [💻 Software]               │
+│  [✍️ Writing]   [🖼️ Art]    [🎬 Video]                   │
+│  [📄 Templates]  [🤖 AI Resources] [📦 Other]             │
+│                                                             │
+│  [🔙 Back]  [❌ Cancel]                                    │
+└─────────────────────────────────────────────────────────────┘
+Step 4: Price
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Step 4/5: Set the price.                                  │
+│                                                             │
+│  Quick options:                                             │
+│  [50 ETB] [100 ETB] [150 ETB] [200 ETB] [300 ETB]         │
+│  [500 ETB] [1000 ETB] [🆓 Free]                           │
+│                                                             │
+│  Or type custom:                                            │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [150]                                             │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  [🔙 Back]  [❌ Cancel]                                    │
+└─────────────────────────────────────────────────────────────┘
+Step 5: Upload Files
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Step 5/5: Send me the product file(s).                    │
+│                                                             │
+│  You can send up to 10 files. Type 'done' when finished.   │
+│                                                             │
+│  [📤 Upload File]  [📤 Upload File]  [📤 Upload File]    │
+│                                                             │
+│  Uploaded:                                                  │
+│  ✅ {file1} ({size})                                        │
+│  ✅ {file2} ({size})                                        │
+│                                                             │
+│  [✅ Done]  [🔙 Back]  [❌ Cancel]                         │
+└─────────────────────────────────────────────────────────────┘
+Step 6: Review & Publish
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📦 Product Summary:                                       │
+│                                                             │
+│  📝 Title: {title}                                          │
+│  📂 Category: {category}                                    │
+│  💰 Price: {price} ETB                                      │
+│  📁 Files: {count} files ({total_size})                     │
+│                                                             │
+│  [🚀 Publish Now]  [📝 Save as Draft]                      │
+│  [✏️ Edit]  [❌ Discard]                                   │
+└─────────────────────────────────────────────────────────────┘
+Step 7: Success
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  ✅ Product published! 🎉                                  │
+│                                                             │
+│  Followers have been notified.                              │
+│                                                             │
+│  [📦 My Products]  [➕ Add Another]  [🏠 Menu]            │
+└─────────────────────────────────────────────────────────────┘
+BOT FLOW 7: CREATOR — CREATE POST
+Step 1: Post Type
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  ✍️ Create Post                                            │
+│                                                             │
+│  What type of post?                                        │
+│                                                             │
+│  [📝 Text Only]  [📸 Photo Post]  [🎬 Video Post]         │
+│  [❌ Cancel]                                                │
+└─────────────────────────────────────────────────────────────┘
+Step 2: Content
+
+text
+If [📸 Photo Post]:
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Send me the photo(s) for your post.                       │
+│  (Up to 10 photos)                                         │
+│                                                             │
+│  Type 'done' when finished.                                │
+│                                                             │
+│  [📤 Send Photo]  [📤 Send Photo]                          │
+│                                                             │
+│  Uploaded: ✅ image1.jpg  ✅ image2.jpg                   │
+│                                                             │
+│  [✅ Done]  [❌ Cancel]                                    │
+└─────────────────────────────────────────────────────────────┘
+    │
+    ▼
+┌─────────────────────────────────────────────────────────────┐
+│  Now write the text for your post.                         │
+│  (or type 'skip' for no text)                              │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [Type post text...]                               │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  [✅ Next]  [🔙 Back]  [❌ Cancel]                        │
+└─────────────────────────────────────────────────────────────┘
+Step 3: Visibility
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Who should see this post?                                 │
+│                                                             │
+│  [🌍 Public — All followers]                               │
+│  [🔒 Subscribers Only]                                     │
+│                                                             │
+│  [🔙 Back]  [❌ Cancel]                                    │
+└─────────────────────────────────────────────────────────────┘
+Step 4: Content Warning
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Add a content warning?                                    │
+│                                                             │
+│  [⚠️ Yes]  [✅ No]                                          │
+│                                                             │
+│  [🔙 Back]  [❌ Cancel]                                    │
+└─────────────────────────────────────────────────────────────┘
+Step 5: Preview & Publish
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📝 Post Preview:                                          │
+│                                                             │
+│  "{text_preview}"                                           │
+│  📸 {photo_count} photos                                    │
+│  👁️ {visibility}                                           │
+│                                                             │
+│  [✅ Publish]  [✏️ Edit Text]  [❌ Cancel]                 │
+└─────────────────────────────────────────────────────────────┘
+Step 6: Success
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  ✅ Post published! 🎉                                     │
+│                                                             │
+│  Followers have been notified.                              │
+│                                                             │
+│  [📝 View Post]  [✍️ Create Another]  [🏠 Menu]           │
+└─────────────────────────────────────────────────────────────┘
+BOT FLOW 8: WALLET & WITHDRAWAL
+Step 1: Wallet View
+
+text
+User taps [💰 Wallet] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  💰 Your Wallet                                            │
+│                                                             │
+│  Available: {available}.00 ETB                             │
+│  Pending: {pending}.00 ETB                                 │
+│  ───────────────────────────────────────────────────────── │
+│  Total: {total}.00 ETB                                     │
+│                                                             │
+│  This month: +{monthly}.00 ETB                             │
+│                                                             │
+│  [💸 Withdraw]  [📋 Transactions]  [📄 Statement]         │
+│  [🏠 Menu]                                                 │
+└─────────────────────────────────────────────────────────────┘
+Step 2: Withdrawal Request
+
+text
+User taps [💸 Withdraw] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  💸 Withdrawal                                             │
+│                                                             │
+│  Available: {available}.00 ETB                             │
+│  Minimum: 500 ETB                                          │
+│                                                             │
+│  Quick amounts:                                             │
+│  [500 ETB] [1,000 ETB] [2,000 ETB] [5,000 ETB]            │
+│  [10,000 ETB] [All]                                        │
+│                                                             │
+│  Or type custom:                                            │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [5000]                                            │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  To bank:                                                   │
+│  🏦 {bank_name} · Account ****{last4}                      │
+│                                                             │
+│  [✅ Confirm]  [❌ Cancel]                                 │
+└─────────────────────────────────────────────────────────────┘
+Step 3: Confirmation
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Confirm Withdrawal                                        │
+│                                                             │
+│  Withdraw {amount} ETB to:                                  │
+│  🏦 {bank_name} · ****{last4}                              │
+│                                                             │
+│  [✅ Confirm]  [❌ Cancel]                                 │
+└─────────────────────────────────────────────────────────────┘
+Step 4: Success
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  ✅ Withdrawal request submitted!                          │
+│                                                             │
+│  Reference: #WD-{id}                                       │
+│  ⏳ Processing within 24 hours                             │
+│                                                             │
+│  [📋 View Requests]  [🏠 Menu]                            │
+└─────────────────────────────────────────────────────────────┘
+BOT FLOW 9: SERVICE REQUESTS
+Creator receives notification:
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📋 New service request from {buyer}!                      │
+│                                                             │
+│  Service: {service_name} ({price} ETB)                     │
+│  Brief: "{brief_preview}"                                   │
+│  Deadline: 48 hours to respond                             │
+│                                                             │
+│  [👀 View Request]                                         │
+└─────────────────────────────────────────────────────────────┘
+Creator views request:
+
+text
+User taps [👀 View Request] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📋 Service Request                                        │
+│                                                             │
+│  👤 From: {buyer}                                           │
+│  🔧 Service: {service_name} ({price} ETB)                  │
+│  📝 Brief: "{full_brief}"                                   │
+│  📎 References: {count} images                              │
+│                                                             │
+│  ⏰ Respond within: {hours_left} hours                     │
+│                                                             │
+│  [✅ Accept]  [❌ Decline]  [💬 Message Buyer]             │
+│  [🔙 Back]  [🏠 Menu]                                     │
+└─────────────────────────────────────────────────────────────┘
+Creator accepts:
+
+text
+User taps [✅ Accept] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  ✅ Request accepted!                                      │
+│                                                             │
+│  Buyer has been notified.                                   │
+│  Deadline: {delivery_date}                                  │
+│                                                             │
+│  [📤 Mark Delivered]  [💬 Message]  [🏠 Menu]             │
+└─────────────────────────────────────────────────────────────┘
+Creator delivers:
+
+text
+User taps [📤 Mark Delivered] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📤 Deliver Service                                        │
+│                                                             │
+│  Upload delivery files:                                    │
+│  [📤 Upload Files]  [📤 Upload Files]                     │
+│                                                             │
+│  Message:                                                   │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [Type message...]                                 │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  Uploaded:                                                  │
+│  ✅ {file1} ({size})                                        │
+│                                                             │
+│  [✅ Mark Delivered]  [🔙 Back]                            │
+└─────────────────────────────────────────────────────────────┘
+BOT FLOW 10: LIVESTREAM (1-TAP)
+Creator starts livestream:
+
+text
+User taps [🎥 Go Live] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🎥 Go Live                                                │
+│                                                             │
+│  📱 Camera access required                                  │
+│  🎤 Microphone access required                              │
+│                                                             │
+│  Stream Title (optional):                                   │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [Type title...]                                   │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  [✅ Start Stream]  [❌ Cancel]                            │
+└─────────────────────────────────────────────────────────────┘
+Live stream active:
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🔴 YOU'RE LIVE!                                          │
+│                                                             │
+│  👁️ {viewers} viewers                                      │
+│  ⏱️ {duration}                                             │
+│  💬 {messages} messages                                    │
+│                                                             │
+│  Share:                                                     │
+│  [📤 Share Link]  [💬 View Chat]                           │
+│  [🔴 End Stream]  [🏠 Menu]                                │
+└─────────────────────────────────────────────────────────────┘
+⚙️ PART 3: BACKEND API — COMPLETE BUILD
+FILE STRUCTURE:
+text
+backend/
+├── __init__.py
+├── main.py
+├── config.py
+├── database.py
+├── models/
+│   ├── __init__.py
+│   ├── user.py
+│   ├── product.py
+│   ├── service.py
+│   ├── post.py
+│   ├── subscription.py
+│   ├── payment.py
+│   ├── wallet.py
+│   └── dispute.py
+├── routes/
+│   ├── __init__.py
+│   ├── auth.py
+│   ├── users.py
+│   ├── products.py
+│   ├── services.py
+│   ├── posts.py
+│   ├── payments.py
+│   ├── wallet.py
+│   ├── admin.py
+│   └── webhooks.py
+├── schemas/
+│   ├── __init__.py
+│   └── ...py
+├── middleware/
+│   ├── __init__.py
+│   ├── auth.py
+│   └── rate_limit.py
+└── requirements.txt
+API ENDPOINTS (COMPLETE LIST):
+AUTH ENDPOINTS:
+
+text
+POST   /auth/telegram          - Login with Telegram
+POST   /auth/refresh           - Refresh JWT token
+POST   /auth/logout            - Logout
+GET    /auth/me                - Get current user
+USER ENDPOINTS:
+
+text
+GET    /users/{id}             - Get user profile
+PATCH  /users/me               - Update profile
+POST   /users/me/deactivate    - Deactivate account
+POST   /users/me/reactivate    - Reactivate account
+GET    /users/me/data-export   - Export all data
+STOREFRONT ENDPOINTS:
+
+text
+GET    /storefronts/{username} - Get public storefront
+PATCH  /storefronts/me         - Update storefront
+POST   /storefronts/me/vacation - Toggle vacation mode
+GET    /storefronts/{username}/products - List products
+GET    /storefronts/{username}/services - List services
+GET    /storefronts/{username}/posts - List posts
+GET    /storefronts/{username}/reviews - List reviews
+PRODUCT ENDPOINTS:
+
+text
+POST   /products               - Create product
+GET    /products/{id}          - Get product detail
+PATCH  /products/{id}          - Update product
+DELETE /products/{id}          - Archive product
+POST   /products/{id}/publish  - Publish product
+POST   /products/{id}/files    - Upload file
+DELETE /products/{id}/files/{file_id} - Remove file
+GET    /products/{id}/files    - List files (purchased users)
+GET    /products/{id}/files/{file_id}/download - Download file
+SERVICE ENDPOINTS:
+
+text
+POST   /services               - Create service
+GET    /services/{id}          - Get service detail
+PATCH  /services/{id}          - Update service
+DELETE /services/{id}          - Archive service
+POST   /services/{id}/request  - Request service
+GET    /service-requests       - List requests
+GET    /service-requests/{id}  - Get request detail
+POST   /service-requests/{id}/accept - Accept request
+POST   /service-requests/{id}/decline - Decline request
+POST   /service-requests/{id}/deliver - Mark delivered
+POST   /service-requests/{id}/complete - Accept delivery
+POST   /service-requests/{id}/revision - Request revision
+POST   /service-requests/{id}/cancel - Cancel request
+POST ENDPOINTS:
+
+text
+POST   /posts                  - Create post
+GET    /posts/{id}             - Get post detail
+PATCH  /posts/{id}             - Edit post
+DELETE /posts/{id}             - Delete post
+GET    /feed                   - Get feed (followed creators)
+SUBSCRIPTION ENDPOINTS:
+
+text
+GET    /subscriptions/me       - List own subscriptions
+POST   /subscriptions          - Subscribe to creator
+DELETE /subscriptions/{id}     - Cancel subscription
+GET    /creators/me/subscribers - List own subscribers
+PATCH  /creators/me/subscription-settings - Update settings
+FOLLOWER ENDPOINTS:
+
+text
+POST   /follows/{creator_id}   - Follow creator
+DELETE /follows/{creator_id}   - Unfollow creator
+GET    /follows/me             - List creators I follow
+GET    /creators/me/followers  - List my followers
+POST   /blocks/{user_id}       - Block user
+DELETE /blocks/{user_id}       - Unblock user
+PAYMENT ENDPOINTS:
+
+text
+POST   /checkout/product/{id}  - Initiate product purchase
+POST   /checkout/service/{id}  - Initiate service purchase
+POST   /checkout/subscription/{creator_id} - Initiate subscription
+POST   /checkout/{id}/apply-coupon - Apply coupon
+GET    /checkout/{id}/status   - Check payment status
+POST   /payments/{reference}/proof - Submit payment proof
+POST   /webhooks/sms           - SMS webhook from Telegram
+POST   /webhooks/admin-approve - Admin approves payment
+WALLET ENDPOINTS:
+
+text
+GET    /wallet                 - Get wallet balance
+GET    /wallet/transactions    - List transactions
+GET    /wallet/statement       - Generate statement
+POST   /withdrawals            - Request withdrawal
+GET    /withdrawals            - List withdrawals
+DELETE /withdrawals/{id}       - Cancel withdrawal
+GET    /bank-account           - Get bank account
+PUT    /bank-account           - Update bank account
+MESSAGING ENDPOINTS:
+
+text
+GET    /conversations          - List conversations
+GET    /conversations/{id}/messages - Get messages
+POST   /conversations/{id}/messages - Send message
+POST   /conversations/{id}/read - Mark as read
+WebSocket: wss://api.sera.com/ws/messaging
+COMMENT & LIKE ENDPOINTS:
+
+text
+GET    /posts/{id}/comments    - List comments
+POST   /posts/{id}/comments    - Add comment
+DELETE /comments/{id}          - Delete comment
+POST   /comments/{id}/report   - Report comment
+POST   /posts/{id}/like        - Like post
+DELETE /posts/{id}/like        - Unlike post
+REVIEW ENDPOINTS:
+
+text
+POST   /products/{id}/reviews  - Submit review
+GET    /products/{id}/reviews  - List reviews
+POST   /services/{id}/reviews  - Submit service review
+DISCOVERY ENDPOINTS:
+
+text
+GET    /discover/trending      - Trending products
+GET    /discover/featured      - Featured creators
+GET    /discover/staff-picks   - Staff picks
+GET    /discover/new           - New arrivals
+GET    /search                 - Search
+GET    /categories             - List categories
+GET    /categories/{slug}/products - Products in category
+NOTIFICATION ENDPOINTS:
+
+text
+GET    /notifications          - List notifications
+POST   /notifications/read-all - Mark all read
+POST   /notifications/{id}/read - Mark single read
+GET    /notifications/preferences - Get preferences
+PATCH  /notifications/preferences - Update preferences
+WebSocket: wss://api.sera.com/ws/notifications
+REPORT & DISPUTE ENDPOINTS:
+
+text
+POST   /reports                - Submit report
+POST   /disputes               - Open dispute
+GET    /disputes/{id}          - Get dispute detail
+POST   /disputes/{id}/respond  - Creator responds
+POST   /disputes/{id}/withdraw - Buyer withdraws
+POST   /appeals                - Submit appeal
+GET    /appeals/{id}           - Get appeal status
+ANALYTICS ENDPOINTS:
+
+text
+GET    /analytics/revenue      - Revenue analytics
+GET    /analytics/sales        - Sales analytics
+GET    /analytics/audience     - Audience analytics
+GET    /analytics/engagement   - Engagement analytics
+GET    /analytics/top-products - Top products
+ADMIN ENDPOINTS:
+
+text
+GET    /admin/users            - List all users
+GET    /admin/users/{id}       - User detail
+POST   /admin/users/{id}/suspend - Suspend user
+POST   /admin/users/{id}/ban   - Ban user
+POST   /admin/users/{id}/restore - Restore user
+POST   /admin/users/{id}/reverify - Request re-verification
+GET    /admin/verification     - Verification queue
+POST   /admin/verification/{id}/approve - Approve verification
+POST   /admin/verification/{id}/reject - Reject verification
+GET    /admin/moderation       - Moderation queue
+POST   /admin/moderation/{id}/action - Moderation action
+GET    /admin/withdrawals      - Withdrawal queue
+POST   /admin/withdrawals/{id}/approve - Approve withdrawal
+POST   /admin/withdrawals/{id}/reject - Reject withdrawal
+POST   /admin/withdrawals/{id}/complete - Mark completed
+GET    /admin/disputes         - Disputes list
+POST   /admin/disputes/{id}/resolve - Resolve dispute
+GET    /admin/appeals          - Appeals list
+POST   /admin/appeals/{id}/decide - Decide appeal
+GET    /admin/analytics        - Platform analytics
+GET    /admin/audit-logs       - Audit logs
+GET    /admin/health           - System health
+GET    /admin/settings         - Platform settings
+PATCH  /admin/settings         - Update settings
+POST   /admin/wallet/{user_id}/adjust - Adjust wallet
+GET    /admin/categories       - List categories
+POST   /admin/categories       - Create category
+PATCH  /admin/categories/{id}  - Update category
+GET    /admin/featured         - Get featured content
+PUT    /admin/featured         - Update featured content
+POST   /admin/promos           - Create platform promo
+🗄️ PART 4: DATABASE SCHEMA (Prisma)
+FULL SCHEMA:
+prisma
+// ==================== CORE ====================
+
+model User {
+  id                 String              @id @default(cuid())
+  telegramId         BigInt              @unique
+  telegramUsername   String?
+  firstName          String
+  lastName           String?
+  displayName        String
+  role               Role                @default(BUYER)
+  status             UserStatus          @default(ACTIVE)
+  tokenVersion       Int                 @default(0)
+  ageConfirmed       Boolean             @default(false)
+  tosAcceptedAt      DateTime?
+  lastActiveAt       DateTime?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  creatorProfile     CreatorProfile?
+  storefront         Storefront?
+  products           Product[]
+  services           Service[]
+  posts              Post[]
+  purchases          Purchase[]
+  wallet             Wallet?
+  followers          Follow[]            @relation("Follower")
+  following          Follow[]            @relation("Following")
+  subscriptions      Subscription[]      @relation("Subscriber")
+  subscribers        Subscription[]      @relation("Creator")
+  comments           Comment[]
+  likes              Like[]
+  sentMessages       Message[]           @relation("Sender")
+  conversations      Conversation[]
+  payments           Payment[]
+  bankAccounts       BankAccount[]
+  disputes           Dispute[]
+  reports            Report[]
+  appeals            Appeal[]
+  verificationRequest VerificationRequest?
+  notifications      Notification[]
+  blocks             Block[]             @relation("Blocker")
+  blockedBy          Block[]             @relation("Blocked")
+  livestreams        LiveStream[]
+  streamViewers      LiveStreamViewer[]
+  chatMessages       LiveChatMessage[]
+}
+
+model CreatorProfile {
+  id                 String              @id @default(cuid())
+  userId             String              @unique
+  username           String              @unique
+  bio                String?
+  city               String?
+  verifiedAt         DateTime?
+  verificationStatus VerificationStatus  @default(PENDING)
+  isVacationMode     Boolean             @default(false)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+  storefront         Storefront?
+}
+
+model Storefront {
+  id                 String              @id @default(cuid())
+  creatorProfileId   String              @unique
+  bannerFileRef      String?
+  profilePhotoRef    String?
+  themeColor         String              @default("#4F46E5")
+  socialLinks        Json?
+  featuredProductId  String?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  creatorProfile     CreatorProfile      @relation(fields: [creatorProfileId], references: [id])
+  featuredProduct    Product?            @relation(fields: [featuredProductId], references: [id])
+}
+
+model Category {
+  id                 String              @id @default(cuid())
+  name               String
+  slug               String              @unique
+  icon               String?
+  description        String?
+  displayOrder       Int                 @default(0)
+  isActive           Boolean             @default(true)
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  products           Product[]
+  services           Service[]
+}
+
+// ==================== PRODUCTS ====================
+
+model Product {
+  id                 String              @id @default(cuid())
+  creatorId          String
+  title              String
+  slug               String              @unique
+  description        String
+  categoryId         String?
+  price              Decimal?
+  isFree             Boolean             @default(false)
+  status             ProductStatus       @default(DRAFT)
+  thumbnailFileRef   String?
+  previewImages      Json?
+  tags               Json?
+  totalSales         Int                 @default(0)
+  averageRating      Decimal             @default(0)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  publishedAt        DateTime?
+
+  // Relations
+  creator            User                @relation(fields: [creatorId], references: [id])
+  category           Category?           @relation(fields: [categoryId], references: [id])
+  files              ProductFile[]
+  purchases          Purchase[]
+  reviews            Review[]
+  coupons            Coupon[]
+  storefrontFeatured Storefront?         @relation("FeaturedProduct")
+}
+
+model ProductFile {
+  id                 String              @id @default(cuid())
+  productId          String
+  fileReference      String
+  originalFilename   String?
+  fileSize           BigInt?
+  displayName        String?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  product            Product             @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+// ==================== SERVICES ====================
+
+model Service {
+  id                 String              @id @default(cuid())
+  creatorId          String
+  title              String
+  slug               String              @unique
+  description        String
+  categoryId         String?
+  price              Decimal
+  deliveryDays       Int
+  requirementsText   String?
+  thumbnailFileRef   String?
+  status             ServiceStatus       @default(DRAFT)
+  totalCompleted     Int                 @default(0)
+  averageRating      Decimal             @default(0)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  creator            User                @relation(fields: [creatorId], references: [id])
+  category           Category?           @relation(fields: [categoryId], references: [id])
+  requests           ServiceRequest[]
+  reviews            Review[]
+}
+
+model ServiceRequest {
+  id                 String              @id @default(cuid())
+  serviceId          String
+  buyerId            String
+  creatorId          String
+  briefText          String
+  briefAttachments   Json?
+  status             ServiceRequestStatus @default(PENDING)
+  revisionCount      Int                 @default(0)
+  acceptedAt         DateTime?
+  deadline           DateTime?
+  deliveredAt        DateTime?
+  completedAt        DateTime?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  service            Service             @relation(fields: [serviceId], references: [id])
+  buyer              User                @relation(fields: [buyerId], references: [id])
+  creator            User                @relation(fields: [creatorId], references: [id])
+  dispute            Dispute?
+}
+
+// ==================== CONTENT ====================
+
+model Post {
+  id                 String              @id @default(cuid())
+  creatorId          String
+  contentText        String?
+  visibility         PostVisibility      @default(PUBLIC)
+  hasContentWarning  Boolean             @default(false)
+  contentWarningText String?
+  likeCount          Int                 @default(0)
+  commentCount       Int                 @default(0)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  creator            User                @relation(fields: [creatorId], references: [id])
+  media              PostMedia[]
+  comments           Comment[]
+  likes              Like[]
+}
+
+model PostMedia {
+  id                 String              @id @default(cuid())
+  postId             String
+  mediaType          MediaType
+  fileReference      String
+  displayOrder       Int                 @default(0)
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  post               Post                @relation(fields: [postId], references: [id], onDelete: Cascade)
+}
+
+// ==================== SOCIAL ====================
+
+model Follow {
+  id                 String              @id @default(cuid())
+  followerId         String
+  creatorId          String
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  follower           User                @relation(fields: [followerId], references: [id], name: "Follower")
+  creator            User                @relation(fields: [creatorId], references: [id], name: "Creator")
+
+  @@unique([followerId, creatorId])
+}
+
+model Subscription {
+  id                 String              @id @default(cuid())
+  subscriberId       String
+  creatorId          String
+  priceAtSubscription Decimal
+  status             SubscriptionStatus  @default(ACTIVE)
+  currentPeriodStart DateTime
+  currentPeriodEnd   DateTime
+  cancelledAt        DateTime?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  subscriber         User                @relation(fields: [subscriberId], references: [id], name: "Subscriber")
+  creator            User                @relation(fields: [creatorId], references: [id], name: "Creator")
+  payments           SubscriptionPayment[]
+}
+
+model SubscriptionPayment {
+  id                 String              @id @default(cuid())
+  subscriptionId     String
+  paymentId          String?
+  periodStart        DateTime
+  periodEnd          DateTime
+  amount             Decimal
+  status             PaymentStatus       @default(PENDING)
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  subscription       Subscription        @relation(fields: [subscriptionId], references: [id])
+  payment            Payment?            @relation(fields: [paymentId], references: [id])
+}
+
+// ==================== ENGAGEMENT ====================
+
+model Comment {
+  id                 String              @id @default(cuid())
+  userId             String
+  postId             String
+  parentCommentId    String?
+  text               String
+  isDeleted          Boolean             @default(false)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+  post               Post                @relation(fields: [postId], references: [id], onDelete: Cascade)
+  parent             Comment?            @relation(fields: [parentCommentId], references: [id], onDelete: Cascade)
+  replies            Comment[]           @relation("parent")
+}
+
+model Like {
+  id                 String              @id @default(cuid())
+  userId             String
+  postId             String
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+  post               Post                @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId])
+}
+
+model Review {
+  id                 String              @id @default(cuid())
+  reviewerId         String
+  reviewableType     ReviewableType
+  reviewableId       String
+  rating             Int
+  text               String?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  reviewer           User                @relation(fields: [reviewerId], references: [id])
+}
+
+// ==================== MESSAGING ====================
+
+model Conversation {
+  id                 String              @id @default(cuid())
+  buyerId            String
+  creatorId          String
+  lastMessageAt      DateTime?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  buyer              User                @relation(fields: [buyerId], references: [id])
+  creator            User                @relation(fields: [creatorId], references: [id])
+  messages           Message[]
+
+  @@unique([buyerId, creatorId])
+}
+
+model Message {
+  id                 String              @id @default(cuid())
+  conversationId     String
+  senderId           String
+  contentText        String?
+  attachments        Json?
+  isRead             Boolean             @default(false)
+  readAt             DateTime?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  conversation       Conversation        @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender             User                @relation(fields: [senderId], references: [id], name: "Sender")
+}
+
+// ==================== FINANCIAL ====================
+
+model Purchase {
+  id                 String              @id @default(cuid())
+  buyerId            String
+  productId          String?
+  paymentId          String?
+  pricePaid          Decimal
+  buyerFee           Decimal
+  creatorCommission  Decimal
+  couponId           String?
+  refundStatus       RefundStatus        @default(NONE)
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  buyer              User                @relation(fields: [buyerId], references: [id])
+  product            Product?            @relation(fields: [productId], references: [id])
+  payment            Payment?            @relation(fields: [paymentId], references: [id])
+  coupon             Coupon?             @relation(fields: [couponId], references: [id])
+  dispute            Dispute?
+}
+
+model Payment {
+  id                 String              @id @default(cuid())
+  userId             String
+  amount             Decimal
+  currency           String              @default("ETB")
+  gateway            PaymentGateway
+  gatewayReference   String?
+  status             PaymentStatus       @default(INITIATED)
+  paymentType        PaymentType
+  metadata           Json?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+  subscriptionPayment SubscriptionPayment?
+  verificationPayment VerificationRequest?
+}
+
+model Wallet {
+  id                 String              @id @default(cuid())
+  userId             String              @unique
+  availableBalance   Decimal             @default(0)
+  pendingBalance     Decimal             @default(0)
+  totalEarned        Decimal             @default(0)
+  totalWithdrawn     Decimal             @default(0)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+  transactions       WalletTransaction[]
+  withdrawals        WithdrawalRequest[]
+}
+
+model WalletTransaction {
+  id                 String              @id @default(cuid())
+  walletId           String
+  type               WalletTransactionType
+  direction          TransactionDirection
+  amount             Decimal
+  balanceAfter       Decimal?
+  referenceType      String?
+  referenceId        String?
+  description        String?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  wallet             Wallet              @relation(fields: [walletId], references: [id])
+}
+
+model WithdrawalRequest {
+  id                 String              @id @default(cuid())
+  walletId           String
+  amount             Decimal
+  bankAccountId      String?
+  status             WithdrawalStatus    @default(PENDING)
+  adminId            String?
+  bankReference      String?
+  rejectionReason    String?
+  requestedAt        DateTime            @default(now())
+  processedAt        DateTime?
+
+  // Relations
+  wallet             Wallet              @relation(fields: [walletId], references: [id])
+  bankAccount        BankAccount?        @relation(fields: [bankAccountId], references: [id])
+  admin              User?               @relation(fields: [adminId], references: [id])
+}
+
+model BankAccount {
+  id                 String              @id @default(cuid())
+  userId             String
+  bankName           String
+  accountNumberEncrypted String
+  accountHolderName  String
+  isActive           Boolean             @default(true)
+  isApproved         Boolean             @default(false)
+  approvedAt         DateTime?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+  withdrawals        WithdrawalRequest[]
+}
+
+model Coupon {
+  id                 String              @id @default(cuid())
+  creatorId          String?
+  code               String
+  discountType       DiscountType
+  discountValue      Decimal
+  appliesTo          AppliesTo           @default(ALL)
+  productIds         Json?
+  usageLimit         Int                 @default(0)
+  perUserLimit       Int                 @default(1)
+  usageCount         Int                 @default(0)
+  minimumPurchase    Decimal?
+  expiresAt          DateTime?
+  isPlatformCoupon   Boolean             @default(false)
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  creator            User?               @relation(fields: [creatorId], references: [id])
+  redemptions        CouponRedemption[]
+  purchases          Purchase[]
+}
+
+model CouponRedemption {
+  id                 String              @id @default(cuid())
+  couponId           String
+  userId             String
+  purchaseId         String?
+  discountAmount     Decimal
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  coupon             Coupon              @relation(fields: [couponId], references: [id])
+  user               User                @relation(fields: [userId], references: [id])
+  purchase           Purchase?           @relation(fields: [purchaseId], references: [id])
+}
+
+// ==================== TRUST & SAFETY ====================
+
+model Report {
+  id                 String              @id @default(cuid())
+  reporterId         String
+  reportableType     String
+  reportableId       String
+  category           ReportCategory
+  description        String?
+  evidence           Json?
+  status             ReportStatus        @default(PENDING)
+  resolution         String?
+  reviewedBy         String?
+  reviewedAt         DateTime?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  reporter           User                @relation(fields: [reporterId], references: [id])
+  reviewer           User?               @relation(fields: [reviewedBy], references: [id])
+}
+
+model Dispute {
+  id                 String              @id @default(cuid())
+  buyerId            String
+  creatorId          String
+  disputableType     DisputableType
+  disputableId       String
+  category           DisputeCategory
+  description        String
+  evidence           Json?
+  status             DisputeStatus       @default(OPEN)
+  buyerResponse      String?
+  creatorResponse    String?
+  creatorEvidence    Json?
+  resolution         String?
+  resolvedBy         String?
+  resolvedAt         DateTime?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  buyer              User                @relation(fields: [buyerId], references: [id])
+  creator            User                @relation(fields: [creatorId], references: [id])
+  resolver           User?               @relation(fields: [resolvedBy], references: [id])
+}
+
+model Appeal {
+  id                 String              @id @default(cuid())
+  userId             String
+  decisionType       AppealDecisionType
+  decisionReferenceId String
+  reason             String
+  evidence           Json?
+  status             AppealStatus        @default(PENDING)
+  reviewedBy         String?
+  reviewedAt         DateTime?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+  reviewer           User?               @relation(fields: [reviewedBy], references: [id])
+}
+
+model VerificationRequest {
+  id                 String              @id @default(cuid())
+  userId             String
+  profilePhotoRef    String
+  selfiePhotoRef     String
+  requestedUsername  String
+  paymentId          String?
+  status             VerificationStatus  @default(PENDING)
+  rejectionReason    String?
+  reviewedBy         String?
+  reviewedAt         DateTime?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+  payment            Payment?            @relation(fields: [paymentId], references: [id])
+  reviewer           User?               @relation(fields: [reviewedBy], references: [id])
+}
+
+// ==================== SYSTEM ====================
+
+model Notification {
+  id                 String              @id @default(cuid())
+  userId             String
+  type               String
+  title              String
+  body               String
+  data               Json?
+  channel            NotificationChannel  @default(BOTH)
+  isRead             Boolean             @default(false)
+  readAt             DateTime?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  user               User                @relation(fields: [userId], references: [id])
+}
+
+model AuditLog {
+  id                 String              @id @default(cuid())
+  eventType          String
+  actorId            String?
+  actorType          String?
+  targetType         String?
+  targetId           String?
+  action             String?
+  details            Json?
+  ipAddress          String?
+  userAgent          String?
+  createdAt          DateTime            @default(now())
+}
+
+model PlatformSetting {
+  id                 String              @id @default(cuid())
+  key                String              @unique
+  value              String
+  valueType          String              @default("string")
+  description        String?
+  updatedBy          String?
+  updatedAt          DateTime            @updatedAt
+
+  // Relations
+  updater            User?               @relation(fields: [updatedBy], references: [id])
+}
+
+model Block {
+  id                 String              @id @default(cuid())
+  blockerId          String
+  blockedId          String
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  blocker            User                @relation(fields: [blockerId], references: [id], name: "Blocker")
+  blocked            User                @relation(fields: [blockedId], references: [id], name: "Blocked")
+
+  @@unique([blockerId, blockedId])
+}
+
+// ==================== LIVESTREAM ====================
+
+model LiveStream {
+  id                 String              @id @default(cuid())
+  creatorId          String
+  streamKey          String              @unique
+  title              String?
+  visibility         PostVisibility      @default(PUBLIC)
+  status             LiveStreamStatus    @default(IDLE)
+  viewerCount        Int                 @default(0)
+  startedAt          DateTime?
+  endedAt            DateTime?
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  creator            User                @relation(fields: [creatorId], references: [id])
+  viewers            LiveStreamViewer[]
+  chatMessages       LiveChatMessage[]
+}
+
+model LiveStreamViewer {
+  id                 String              @id @default(cuid())
+  streamId           String
+  viewerId           String
+  joinedAt           DateTime            @default(now())
+  leftAt             DateTime?
+
+  // Relations
+  stream             LiveStream          @relation(fields: [streamId], references: [id], onDelete: Cascade)
+  viewer             User                @relation(fields: [viewerId], references: [id])
+}
+
+model LiveChatMessage {
+  id                 String              @id @default(cuid())
+  streamId           String
+  userId             String
+  message            String
+  createdAt          DateTime            @default(now())
+
+  // Relations
+  stream             LiveStream          @relation(fields: [streamId], references: [id], onDelete: Cascade)
+  user               User                @relation(fields: [userId], references: [id])
+}
+
+// ==================== ENUMS ====================
+
+enum Role {
+  BUYER
+  CREATOR
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  PENDING_VERIFICATION
+  VERIFICATION_REJECTED
+  SUSPENDED
+  BANNED
+  DEACTIVATED
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ProductStatus {
+  DRAFT
+  PUBLISHED
+  UNLISTED
+  ARCHIVED
+  SUSPENDED
+}
+
+enum ServiceStatus {
+  DRAFT
+  PUBLISHED
+  PAUSED
+  ARCHIVED
+  SUSPENDED
+}
+
+enum ServiceRequestStatus {
+  PENDING
+  IN_PROGRESS
+  DELIVERED
+  REVISION_REQUESTED
+  COMPLETED
+  DECLINED
+  CANCELLED
+  DISPUTED
+  EXPIRED
+}
+
+enum PostVisibility {
+  PUBLIC
+  SUBSCRIBERS_ONLY
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELLED
+  EXPIRED
+  GRACE_PERIOD
+}
+
+enum PaymentStatus {
+  INITIATED
+  PENDING
+  PROCESSING
+  SUCCESS
+  FAILED
+  EXPIRED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum PaymentGateway {
+  TELEBIRR
+  CBE
+  CHAPA
+  WISE
+}
+
+enum PaymentType {
+  PRODUCT
+  SERVICE
+  SUBSCRIPTION
+  VERIFICATION
+  WITHDRAWAL
+}
+
+enum WalletTransactionType {
+  PRODUCT_SALE
+  SERVICE_SALE
+  SERVICE_COMPLETED
+  SUBSCRIPTION_PAYMENT
+  WITHDRAWAL
+  REFUND_DEDUCTION
+  ADMIN_CREDIT
+  ADMIN_DEBIT
+}
+
+enum TransactionDirection {
+  CREDIT
+  DEBIT
+}
+
+enum WithdrawalStatus {
+  PENDING
+  APPROVED
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+enum RefundStatus {
+  NONE
+  PENDING
+  PROCESSED
+  REJECTED
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED
+}
+
+enum AppliesTo {
+  ALL
+  SPECIFIC
+}
+
+enum ReportCategory {
+  INAPPROPRIATE
+  COPYRIGHT
+  SPAM
+  FRAUD
+  HATE_SPEECH
+  HARASSMENT
+  MISINFORMATION
+  UNDERAGE
+  OTHER
+}
+
+enum ReportStatus {
+  PENDING
+  REVIEWED
+}
+
+enum DisputableType {
+  PURCHASE
+  SERVICE_REQUEST
+}
+
+enum DisputeCategory {
+  PRODUCT_NOT_AS_DESCRIBED
+  PRODUCT_CORRUPTED
+  PRODUCT_PLAGIARIZED
+  SERVICE_NOT_DELIVERED
+  SERVICE_QUALITY
+  CREATOR_UNRESPONSIVE
+  FRAUDULENT
+  OTHER
+}
+
+enum DisputeStatus {
+  OPEN
+  CREATOR_RESPONDED
+  UNDER_REVIEW
+  RESOLVED_BUYER_WINS
+  RESOLVED_CREATOR_WINS
+  RESOLVED_COMPROMISE
+  WITHDRAWN
+  ESCALATED
+}
+
+enum AppealDecisionType {
+  SUSPENSION
+  BAN
+  CONTENT_REMOVAL
+  DISPUTE
+}
+
+enum AppealStatus {
+  PENDING
+  GRANTED
+  DENIED
+}
+
+enum NotificationChannel {
+  TELEGRAM
+  WEB
+  BOTH
+}
+
+enum ReviewableType {
+  PRODUCT
+  SERVICE
+}
+
+enum LiveStreamStatus {
+  IDLE
+  LIVE
+  ENDED
+}
+🏗️ PART 5: STORAGE CHANNEL — TELEGRAM INTEGRATION
+UTILITY: bot/utils/storage.py
+python
+import os
+import json
+from typing import Dict, Any
+from aiogram import Bot
+from aiogram.types import InputFile, FSInputFile
+
+class TelegramStorage:
+    """
+    Uploads ALL files to a private Telegram channel with metadata.
+    Every file has a structured caption for identification.
+    """
+    
+    def __init__(self, bot: Bot, channel_id: str):
+        self.bot = bot
+        self.channel_id = channel_id
+    
+    async def upload_product_file(
+        self, 
+        file_path: str, 
+        product_id: str, 
+        creator_id: str, 
+        filename: str,
+        file_size: int
+    ) -> str:
+        """Upload product file to storage channel"""
+        caption = f"""[PRODUCT_FILE]
+ID: {product_id}
+Creator: {creator_id}
+Name: {filename}
+Size: {file_size} bytes
+Uploaded: {self._timestamp()}
+"""
+        return await self._upload(file_path, caption)
+    
+    async def upload_verification_photo(
+        self,
+        file_path: str,
+        user_id: str,
+        photo_type: str  # "FACE" or "SELFIE"
+    ) -> str:
+        """Upload verification photo"""
+        caption = f"""[VERIFICATION_PHOTO]
+User: {user_id}
+Type: {photo_type}
+Uploaded: {self._timestamp()}
+"""
+        return await self._upload(file_path, caption)
+    
+    async def upload_payment_receipt(
+        self,
+        file_path: str,
+        payment_id: str,
+        buyer_id: str,
+        amount: str
+    ) -> str:
+        """Upload payment receipt"""
+        caption = f"""[PAYMENT_RECEIPT]
+Payment: {payment_id}
+Buyer: {buyer_id}
+Amount: {amount} ETB
+Uploaded: {self._timestamp()}
+"""
+        return await self._upload(file_path, caption)
+    
+    async def upload_service_delivery(
+        self,
+        file_path: str,
+        request_id: str,
+        creator_id: str,
+        buyer_id: str
+    ) -> str:
+        """Upload service delivery files"""
+        caption = f"""[SERVICE_DELIVERY]
+Request: {request_id}
+Creator: {creator_id}
+Buyer: {buyer_id}
+Uploaded: {self._timestamp()}
+"""
+        return await self._upload(file_path, caption)
+    
+    async def upload_dispute_evidence(
+        self,
+        file_path: str,
+        dispute_id: str,
+        user_id: str
+    ) -> str:
+        """Upload dispute evidence"""
+        caption = f"""[DISPUTE_EVIDENCE]
+Dispute: {dispute_id}
+Uploaded By: {user_id}
+Uploaded: {self._timestamp()}
+"""
+        return await self._upload(file_path, caption)
+    
+    async def save_payment_record(
+        self,
+        payment_id: str,
+        data: Dict[str, Any]
+    ) -> str:
+        """Save payment record as JSON"""
+        json_data = json.dumps(data, indent=2)
+        caption = f"""[PAYMENT_RECORD]
+Payment: {payment_id}
+Created: {self._timestamp()}
+"""
+        return await self._upload_text(json_data, caption)
+    
+    async def save_sms_log(self, sms_data: Dict[str, Any]) -> str:
+        """Save SMS log"""
+        json_data = json.dumps(sms_data, indent=2)
+        caption = f"""[SMS_LOG]
+TXN: {sms_data.get('transaction_id', 'UNKNOWN')}
+Amount: {sms_data.get('amount', 'UNKNOWN')} ETB
+Reference: {sms_data.get('reference', 'UNKNOWN')}
+Received: {self._timestamp()}
+"""
+        return await self._upload_text(json_data, caption)
+    
+    async def save_withdrawal_record(
+        self,
+        withdrawal_id: str,
+        data: Dict[str, Any]
+    ) -> str:
+        """Save withdrawal record"""
+        json_data = json.dumps(data, indent=2)
+        caption = f"""[WITHDRAWAL_RECORD]
+Withdrawal: {withdrawal_id}
+Created: {self._timestamp()}
+"""
+        return await self._upload_text(json_data, caption)
+    
+    async def save_audit_record(
+        self,
+        event_type: str,
+        data: Dict[str, Any]
+    ) -> str:
+        """Save audit record"""
+        json_data = json.dumps(data, indent=2)
+        caption = f"""[AUDIT_RECORD]
+Event: {event_type}
+Time: {self._timestamp()}
+"""
+        return await self._upload_text(json_data, caption)
+    
+    async def _upload(self, file_path: str, caption: str) -> str:
+        """Internal upload method"""
+        try:
+            file = FSInputFile(file_path)
+            message = await self.bot.send_document(
+                chat_id=self.channel_id,
+                document=file,
+                caption=caption
+            )
+            return message.document.file_id
+        except Exception as e:
+            logging.error(f"Storage upload failed: {e}")
+            return None
+    
+    async def _upload_text(self, text: str, caption: str) -> str:
+        """Internal text upload method"""
+        try:
+            # Send as text message with caption
+            message = await self.bot.send_message(
+                chat_id=self.channel_id,
+                text=f"{caption}\n\n{text}"
+            )
+            return str(message.message_id)
+        except Exception as e:
+            logging.error(f"Storage text upload failed: {e}")
+            return None
+    
+    def _timestamp(self) -> str:
+        """Get current timestamp"""
+        from datetime import datetime
+        return datetime.utcnow().isoformat()
+🔧 PART 6: PAYMENT SYSTEM — SMS MATCHING ENGINE
+UTILITY: bot/utils/payments.py
+python
+import re
+import logging
+from typing import Dict, Optional, Tuple
+from datetime import datetime, timedelta
+
+class PaymentMatcher:
+    """
+    Matches buyer-submitted payment proof against SMS records.
+    Handles EXACT_MATCH, PARTIAL_MATCH, and NO_MATCH results.
+    """
+    
+    def __init__(self):
+        self.logger = logging.getLogger(__name__)
+    
+    def extract_sms_data(self, sms_text: str) -> Dict[str, any]:
+        """
+        Extract structured data from SMS text.
+        Supports various bank SMS formats.
+        """
+        data = {
+            'transaction_id': None,
+            'amount': None,
+            'reference': None,
+            'sender': None,
+            'timestamp': None,
+            'raw_sms': sms_text
+        }
+        
+        # Pattern: Transaction ID
+        txn_patterns = [
+            r'[Tt]ransaction\s*ID\s*[:#]\s*([A-Z0-9]+)',
+            r'TXN\s*[:#]\s*([A-Z0-9]+)',
+            r'Ref\s*[:#]\s*([A-Z0-9]+)',
+            r'ID\s*[:#]\s*([A-Z0-9]+)'
+        ]
+        for pattern in txn_patterns:
+            match = re.search(pattern, sms_text)
+            if match:
+                data['transaction_id'] = match.group(1).strip()
+                break
+        
+        # Pattern: Amount (ETB)
+        amount_patterns = [
+            r'([\d,]+\.?[\d]*) ETB',
+            r'ETB\s*([\d,]+\.?[\d]*)',
+            r'Birr\s*([\d,]+\.?[\d]*)',
+            r'([\d,]+\.?[\d]*)\s*Birr'
+        ]
+        for pattern in amount_patterns:
+            match = re.search(pattern, sms_text)
+            if match:
+                raw = match.group(1).replace(',', '')
+                data['amount'] = float(raw)
+                break
+        
+        # Pattern: Reference
+        ref_pattern = r'[Rr]eference\s*[:#]\s*([A-Z0-9\-]+)'
+        match = re.search(ref_pattern, sms_text)
+        if match:
+            data['reference'] = match.group(1).strip()
+        
+        # Pattern: Sender
+        sender_pattern = r'[Ff]rom\s*[:#]\s*([0-9\s]+)'
+        match = re.search(sender_pattern, sms_text)
+        if match:
+            data['sender'] = match.group(1).strip()
+        
+        return data
+    
+    def calculate_match_score(
+        self,
+        buyer_submission: Dict[str, any],
+        sms_data: Dict[str, any],
+        expected_amount: float
+    ) -> Tuple[str, int, list]:
+        """
+        Calculate match score between buyer submission and SMS.
+        
+        Returns: (match_type, score, reasons)
+        match_type: EXACT_MATCH, PARTIAL_MATCH, NO_MATCH
+        """
+        score = 0
+        reasons = []
+        matches = {}
+        
+        # 1. Transaction ID match (50 points) - CRITICAL
+        if buyer_submission.get('transaction_id') == sms_data.get('transaction_id'):
+            score += 50
+            matches['transaction_id'] = True
+            reasons.append("✅ Transaction ID matches")
+        else:
+            matches['transaction_id'] = False
+            reasons.append(
+                f"❌ Transaction ID mismatch: "
+                f"{buyer_submission.get('transaction_id')} vs {sms_data.get('transaction_id')}"
+            )
+        
+        # 2. Amount match (25 points)
+        buyer_amount = float(buyer_submission.get('amount', 0))
+        sms_amount = float(sms_data.get('amount', 0))
+        if abs(buyer_amount - sms_amount) < 0.01:  # Small tolerance
+            score += 25
+            matches['amount'] = True
+            reasons.append(f"✅ Amount matches: {buyer_amount} ETB")
+        else:
+            matches['amount'] = False
+            reasons.append(
+                f"❌ Amount mismatch: {buyer_amount} ETB vs {sms_amount} ETB"
+            )
+        
+        # 3. Reference match (15 points)
+        buyer_ref = buyer_submission.get('reference', '')
+        sms_ref = sms_data.get('reference', '')
+        if buyer_ref and sms_ref and buyer_ref in sms_ref:
+            score += 15
+            matches['reference'] = True
+            reasons.append("✅ Reference matches")
+        else:
+            matches['reference'] = False
+            reasons.append("❌ Reference mismatch")
+        
+        # 4. Time window (10 points) - within 30 minutes
+        buyer_time = buyer_submission.get('payment_time')
+        sms_time = sms_data.get('timestamp')
+        if buyer_time and sms_time:
+            try:
+                time_diff = abs(buyer_time - sms_time)
+                if time_diff < timedelta(minutes=30):
+                    score += 10
+                    matches['time_window'] = True
+                    reasons.append(f"✅ Time window: {time_diff.total_seconds()/60:.0f} minutes")
+                else:
+                    matches['time_window'] = False
+                    reasons.append(f"❌ Time window: {time_diff.total_seconds()/60:.0f} minutes")
+            except:
+                matches['time_window'] = 'unknown'
+        else:
+            matches['time_window'] = 'unknown'
+        
+        # Determine match type
+        if score >= 90:
+            match_type = "EXACT_MATCH"
+        elif score >= 70:
+            match_type = "PARTIAL_MATCH"
+        else:
+            match_type = "NO_MATCH"
+        
+        return match_type, score, reasons
+    
+    def get_confidence_emoji(self, match_type: str) -> str:
+        """Get emoji for confidence level"""
+        if match_type == "EXACT_MATCH":
+            return "✅ High confidence"
+        elif match_type == "PARTIAL_MATCH":
+            return "⚠️ Medium confidence"
+        else:
+            return "❌ Low confidence"
+🎯 PART 7: FINAL INSTRUCTION
+text
+## ✅ BUILD COMPLETE
+
+You now have ALL the information needed to build the complete SERA platform:
+
+1. ✅ Frontend — Linear-style design with ALL pages
+2. ✅ Telegram Bot — ALL BUTTONS, ALL flows
+3. ✅ Backend API — ALL endpoints
+4. ✅ Database — Complete Prisma schema
+5. ✅ Storage Channel — Telegram integration
+6. ✅ Payment System — SMS matching engine
+
+### 🚨 MANDATORY:
+
+- EVERY button must work
+- EVERY flow must be complete
+- NO dead ends
+- ALL errors must have recovery paths
+- ALL files must go to storage channel
+- ALL transactions must be logged
+
+### BUILD NOW. TEST EVERYTHING. NO EXCUSES. 🚀

@@ -1,0 +1,3246 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: SABA Platform API — Ethiopian Creator Economy
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: auth
+    description: Authentication
+  - name: users
+    description: User management
+  - name: creators
+    description: Creator management
+  - name: products
+    description: Product management
+  - name: services
+    description: Service management
+  - name: posts
+    description: Post management
+  - name: subscriptions
+    description: Subscriptions
+  - name: payments
+    description: Payment processing
+  - name: wallet
+    description: Creator wallet
+  - name: messages
+    description: Messaging
+  - name: notifications
+    description: Notifications
+  - name: search
+    description: Search
+  - name: categories
+    description: Categories
+  - name: livestreams
+    description: Livestreaming
+  - name: admin
+    description: Admin operations
+  - name: verification
+    description: Creator verification
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  # ───── Auth ─────
+  /auth/telegram:
+    post:
+      operationId: telegramLogin
+      tags: [auth]
+      summary: Login or register via Telegram
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TelegramAuthInput"
+      responses:
+        "200":
+          description: Auth success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+
+  /auth/refresh:
+    post:
+      operationId: refreshToken
+      tags: [auth]
+      summary: Refresh access token
+      responses:
+        "200":
+          description: New access token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current authenticated user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  # ───── Users ─────
+  /users/{userId}:
+    get:
+      operationId: getUser
+      tags: [users]
+      summary: Get user profile
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /users/me/profile:
+    patch:
+      operationId: updateProfile
+      tags: [users]
+      summary: Update own profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProfileUpdate"
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /users/me/become-creator:
+    post:
+      operationId: becomeCreator
+      tags: [users]
+      summary: Upgrade account to creator role
+      responses:
+        "200":
+          description: Creator account created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  # ───── Creator Verification ─────
+  /verification/apply:
+    post:
+      operationId: applyForVerification
+      tags: [verification]
+      summary: Apply for creator verification (300 ETB badge)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VerificationApplicationInput"
+      responses:
+        "201":
+          description: Application submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerificationApplication"
+
+  /verification/my-status:
+    get:
+      operationId: getMyVerificationStatus
+      tags: [verification]
+      summary: Get own verification status
+      responses:
+        "200":
+          description: Verification status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerificationApplication"
+
+  # ───── Creators ─────
+  /creators/{username}:
+    get:
+      operationId: getCreatorStorefront
+      tags: [creators]
+      summary: Get creator public storefront
+      parameters:
+        - name: username
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Creator storefront
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreatorStorefront"
+
+  /creators/{creatorId}/follow:
+    post:
+      operationId: followCreator
+      tags: [creators]
+      summary: Follow a creator
+      parameters:
+        - name: creatorId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Follow status updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /creators/{creatorId}/unfollow:
+    post:
+      operationId: unfollowCreator
+      tags: [creators]
+      summary: Unfollow a creator
+      parameters:
+        - name: creatorId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Unfollowed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /creators/featured:
+    get:
+      operationId: getFeaturedCreators
+      tags: [creators]
+      summary: Get featured creators for homepage
+      responses:
+        "200":
+          description: Featured creators
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CreatorCard"
+
+  # ───── Products ─────
+  /products:
+    get:
+      operationId: listProducts
+      tags: [products]
+      summary: List products with filters
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: minPrice
+          in: query
+          schema:
+            type: number
+        - name: maxPrice
+          in: query
+          schema:
+            type: number
+        - name: freeOnly
+          in: query
+          schema:
+            type: boolean
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [newest, popular, price_asc, price_desc, rating]
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Product list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductList"
+    post:
+      operationId: createProduct
+      tags: [products]
+      summary: Create a new product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "201":
+          description: Product created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /products/trending:
+    get:
+      operationId: getTrendingProducts
+      tags: [products]
+      summary: Get trending products for homepage
+      responses:
+        "200":
+          description: Trending products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProductCard"
+
+  /products/new:
+    get:
+      operationId: getNewProducts
+      tags: [products]
+      summary: Get newest products
+      responses:
+        "200":
+          description: New products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProductCard"
+
+  /products/staff-picks:
+    get:
+      operationId: getStaffPickProducts
+      tags: [products]
+      summary: Get staff pick products
+      responses:
+        "200":
+          description: Staff picks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProductCard"
+
+  /products/{productId}:
+    get:
+      operationId: getProduct
+      tags: [products]
+      summary: Get product detail
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Product detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+    patch:
+      operationId: updateProduct
+      tags: [products]
+      summary: Update product
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductUpdate"
+      responses:
+        "200":
+          description: Updated product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+    delete:
+      operationId: deleteProduct
+      tags: [products]
+      summary: Archive/delete product
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /products/{productId}/publish:
+    post:
+      operationId: publishProduct
+      tags: [products]
+      summary: Publish a draft product
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Published
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /products/my:
+    get:
+      operationId: listMyProducts
+      tags: [products]
+      summary: List creator's own products
+      responses:
+        "200":
+          description: My products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+
+  /products/{productId}/purchase:
+    post:
+      operationId: purchaseProduct
+      tags: [products]
+      summary: Initiate product purchase
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PurchaseInput"
+      responses:
+        "201":
+          description: Order initiated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+
+  /products/{productId}/review:
+    post:
+      operationId: reviewProduct
+      tags: [products]
+      summary: Leave a product review
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewInput"
+      responses:
+        "201":
+          description: Review created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Review"
+
+  # ───── Services ─────
+  /services:
+    get:
+      operationId: listServices
+      tags: [services]
+      summary: List services
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: sort
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Service list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Service"
+    post:
+      operationId: createService
+      tags: [services]
+      summary: Create a new service
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ServiceInput"
+      responses:
+        "201":
+          description: Service created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+
+  /services/{serviceId}:
+    get:
+      operationId: getService
+      tags: [services]
+      summary: Get service detail
+      parameters:
+        - name: serviceId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Service detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+    patch:
+      operationId: updateService
+      tags: [services]
+      summary: Update service
+      parameters:
+        - name: serviceId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ServiceUpdate"
+      responses:
+        "200":
+          description: Updated service
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+
+  /services/{serviceId}/request:
+    post:
+      operationId: requestService
+      tags: [services]
+      summary: Request a service
+      parameters:
+        - name: serviceId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ServiceRequestInput"
+      responses:
+        "201":
+          description: Service request created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServiceRequest"
+
+  /services/requests/my:
+    get:
+      operationId: listMyServiceRequests
+      tags: [services]
+      summary: List my service requests (as buyer or creator)
+      responses:
+        "200":
+          description: Service requests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ServiceRequest"
+
+  /services/requests/{requestId}/accept:
+    post:
+      operationId: acceptServiceRequest
+      tags: [services]
+      summary: Accept a service request (creator)
+      parameters:
+        - name: requestId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServiceRequest"
+
+  /services/requests/{requestId}/decline:
+    post:
+      operationId: declineServiceRequest
+      tags: [services]
+      summary: Decline a service request (creator)
+      parameters:
+        - name: requestId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Declined
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServiceRequest"
+
+  /services/requests/{requestId}/deliver:
+    post:
+      operationId: deliverServiceRequest
+      tags: [services]
+      summary: Mark service as delivered (creator)
+      parameters:
+        - name: requestId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Delivered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServiceRequest"
+
+  /services/requests/{requestId}/complete:
+    post:
+      operationId: completeServiceRequest
+      tags: [services]
+      summary: Accept delivery and complete service (buyer)
+      parameters:
+        - name: requestId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Completed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServiceRequest"
+
+  # ───── Posts ─────
+  /posts:
+    get:
+      operationId: listFeedPosts
+      tags: [posts]
+      summary: Get feed posts (following creators)
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Feed posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Post"
+    post:
+      operationId: createPost
+      tags: [posts]
+      summary: Create a new post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PostInput"
+      responses:
+        "201":
+          description: Post created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+
+  /posts/{postId}:
+    get:
+      operationId: getPost
+      tags: [posts]
+      summary: Get post detail
+      parameters:
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+    patch:
+      operationId: updatePost
+      tags: [posts]
+      summary: Update a post
+      parameters:
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PostUpdate"
+      responses:
+        "200":
+          description: Updated post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+    delete:
+      operationId: deletePost
+      tags: [posts]
+      summary: Delete a post
+      parameters:
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /posts/{postId}/like:
+    post:
+      operationId: likePost
+      tags: [posts]
+      summary: Like/unlike a post
+      parameters:
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Like toggled
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /posts/{postId}/comments:
+    get:
+      operationId: listPostComments
+      tags: [posts]
+      summary: Get post comments
+      parameters:
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Comments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Comment"
+    post:
+      operationId: createComment
+      tags: [posts]
+      summary: Add a comment
+      parameters:
+        - name: postId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommentInput"
+      responses:
+        "201":
+          description: Comment created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comment"
+
+  # ───── Subscriptions ─────
+  /subscriptions/settings:
+    get:
+      operationId: getSubscriptionSettings
+      tags: [subscriptions]
+      summary: Get creator subscription settings
+      responses:
+        "200":
+          description: Subscription settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubscriptionSettings"
+    put:
+      operationId: updateSubscriptionSettings
+      tags: [subscriptions]
+      summary: Update creator subscription settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubscriptionSettingsInput"
+      responses:
+        "200":
+          description: Updated settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubscriptionSettings"
+
+  /subscriptions/{creatorId}/subscribe:
+    post:
+      operationId: subscribeToCreator
+      tags: [subscriptions]
+      summary: Subscribe to a creator
+      parameters:
+        - name: creatorId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "201":
+          description: Subscription created / order started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+
+  /subscriptions/my:
+    get:
+      operationId: listMySubscriptions
+      tags: [subscriptions]
+      summary: List my active subscriptions
+      responses:
+        "200":
+          description: My subscriptions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Subscription"
+
+  /subscriptions/{subscriptionId}/cancel:
+    post:
+      operationId: cancelSubscription
+      tags: [subscriptions]
+      summary: Cancel a subscription
+      parameters:
+        - name: subscriptionId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Cancelled
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+
+  # ───── Payments ─────
+  /payments/{orderId}/submit-proof:
+    post:
+      operationId: submitPaymentProof
+      tags: [payments]
+      summary: Submit payment proof (screenshot + transaction ID)
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentProofInput"
+      responses:
+        "200":
+          description: Proof submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+
+  /payments/{orderId}:
+    get:
+      operationId: getOrder
+      tags: [payments]
+      summary: Get order/payment status
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Order detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+
+  /payments/{orderId}/cancel:
+    post:
+      operationId: cancelOrder
+      tags: [payments]
+      summary: Cancel an order
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Cancelled
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+
+  /payments/sms/forward:
+    post:
+      operationId: forwardSms
+      tags: [payments]
+      summary: Forward SMS to matching engine (admin/bot)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SmsForwardInput"
+      responses:
+        "200":
+          description: SMS processed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /payments/my:
+    get:
+      operationId: listMyOrders
+      tags: [payments]
+      summary: List my purchases/orders
+      responses:
+        "200":
+          description: My orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Order"
+
+  # ───── Wallet ─────
+  /wallet:
+    get:
+      operationId: getWallet
+      tags: [wallet]
+      summary: Get creator wallet balance and stats
+      responses:
+        "200":
+          description: Wallet info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Wallet"
+
+  /wallet/transactions:
+    get:
+      operationId: listWalletTransactions
+      tags: [wallet]
+      summary: List wallet transactions
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Transactions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/WalletTransaction"
+
+  /wallet/withdraw:
+    post:
+      operationId: requestWithdrawal
+      tags: [wallet]
+      summary: Request a withdrawal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WithdrawalInput"
+      responses:
+        "201":
+          description: Withdrawal requested
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Withdrawal"
+
+  /wallet/withdrawals:
+    get:
+      operationId: listWithdrawals
+      tags: [wallet]
+      summary: List withdrawal history
+      responses:
+        "200":
+          description: Withdrawals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Withdrawal"
+
+  # ───── Messages ─────
+  /messages/conversations:
+    get:
+      operationId: listConversations
+      tags: [messages]
+      summary: List message conversations
+      responses:
+        "200":
+          description: Conversations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Conversation"
+
+  /messages/conversations/{conversationId}:
+    get:
+      operationId: getConversationMessages
+      tags: [messages]
+      summary: Get messages in a conversation
+      parameters:
+        - name: conversationId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Message"
+
+  /messages/send:
+    post:
+      operationId: sendMessage
+      tags: [messages]
+      summary: Send a message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MessageInput"
+      responses:
+        "201":
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Message"
+
+  # ───── Notifications ─────
+  /notifications:
+    get:
+      operationId: listNotifications
+      tags: [notifications]
+      summary: List notifications
+      parameters:
+        - name: unreadOnly
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Notifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Notification"
+
+  /notifications/mark-read:
+    post:
+      operationId: markNotificationsRead
+      tags: [notifications]
+      summary: Mark notifications as read
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MarkReadInput"
+      responses:
+        "200":
+          description: Marked read
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /notifications/unread-count:
+    get:
+      operationId: getUnreadCount
+      tags: [notifications]
+      summary: Get unread notification count
+      responses:
+        "200":
+          description: Unread count
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnreadCount"
+
+  # ───── Search ─────
+  /search:
+    get:
+      operationId: search
+      tags: [search]
+      summary: Search products, creators, and services
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [all, products, creators, services]
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: sort
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchResults"
+
+  # ───── Categories ─────
+  /categories:
+    get:
+      operationId: listCategories
+      tags: [categories]
+      summary: List all categories
+      responses:
+        "200":
+          description: Categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+
+  /categories/{slug}/products:
+    get:
+      operationId: getCategoryProducts
+      tags: [categories]
+      summary: Get products in a category
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: sort
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Products in category
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductList"
+
+  # ───── Livestreams ─────
+  /livestreams:
+    post:
+      operationId: startLivestream
+      tags: [livestreams]
+      summary: Start a new livestream
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LivestreamInput"
+      responses:
+        "201":
+          description: Stream created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Livestream"
+    get:
+      operationId: listActiveLivestreams
+      tags: [livestreams]
+      summary: List active livestreams
+      responses:
+        "200":
+          description: Active streams
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Livestream"
+
+  /livestreams/{streamId}:
+    get:
+      operationId: getLivestream
+      tags: [livestreams]
+      summary: Get livestream detail
+      parameters:
+        - name: streamId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Stream detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Livestream"
+
+  /livestreams/{streamId}/end:
+    post:
+      operationId: endLivestream
+      tags: [livestreams]
+      summary: End a livestream
+      parameters:
+        - name: streamId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Stream ended
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  # ───── Dashboard Stats ─────
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [creators]
+      summary: Get creator dashboard stats
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /dashboard/earnings:
+    get:
+      operationId: getEarningsChart
+      tags: [creators]
+      summary: Get earnings chart data
+      parameters:
+        - name: range
+          in: query
+          schema:
+            type: string
+            enum: [7d, 30d, 90d]
+      responses:
+        "200":
+          description: Earnings chart
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EarningsPoint"
+
+  # ───── Library (Buyer purchases) ─────
+  /library:
+    get:
+      operationId: listLibrary
+      tags: [products]
+      summary: Get buyer's purchased product library
+      responses:
+        "200":
+          description: Library
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LibraryItem"
+
+  # ───── Reports ─────
+  /reports:
+    post:
+      operationId: submitReport
+      tags: [users]
+      summary: Report content or user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReportInput"
+      responses:
+        "201":
+          description: Report submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  # ───── Admin ─────
+  /admin/users:
+    get:
+      operationId: adminListUsers
+      tags: [admin]
+      summary: Admin - list users
+      parameters:
+        - name: role
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Users
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminUserList"
+
+  /admin/users/{userId}/ban:
+    post:
+      operationId: adminBanUser
+      tags: [admin]
+      summary: Admin - ban a user
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminActionInput"
+      responses:
+        "200":
+          description: User banned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /admin/users/{userId}/unban:
+    post:
+      operationId: adminUnbanUser
+      tags: [admin]
+      summary: Admin - unban a user
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: User unbanned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /admin/verification/queue:
+    get:
+      operationId: adminListVerificationQueue
+      tags: [admin]
+      summary: Admin - list verification applications
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, approved, rejected]
+        - name: page
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Verification queue
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/VerificationApplication"
+
+  /admin/verification/{applicationId}/approve:
+    post:
+      operationId: adminApproveVerification
+      tags: [admin]
+      summary: Admin - approve verification
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Approved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /admin/verification/{applicationId}/reject:
+    post:
+      operationId: adminRejectVerification
+      tags: [admin]
+      summary: Admin - reject verification
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminRejectInput"
+      responses:
+        "200":
+          description: Rejected
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /admin/payments/pending:
+    get:
+      operationId: adminListPendingPayments
+      tags: [admin]
+      summary: Admin - list pending payment approvals
+      responses:
+        "200":
+          description: Pending payments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PaymentVerification"
+
+  /admin/payments/{orderId}/approve:
+    post:
+      operationId: adminApprovePayment
+      tags: [admin]
+      summary: Admin - approve payment
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Payment approved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /admin/payments/{orderId}/reject:
+    post:
+      operationId: adminRejectPayment
+      tags: [admin]
+      summary: Admin - reject payment
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminRejectInput"
+      responses:
+        "200":
+          description: Payment rejected
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /admin/withdrawals/pending:
+    get:
+      operationId: adminListPendingWithdrawals
+      tags: [admin]
+      summary: Admin - list pending withdrawal requests
+      responses:
+        "200":
+          description: Pending withdrawals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Withdrawal"
+
+  /admin/withdrawals/{withdrawalId}/approve:
+    post:
+      operationId: adminApproveWithdrawal
+      tags: [admin]
+      summary: Admin - approve withdrawal
+      parameters:
+        - name: withdrawalId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Approved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /admin/moderation/queue:
+    get:
+      operationId: adminListModerationQueue
+      tags: [admin]
+      summary: Admin - list moderation queue (reports)
+      responses:
+        "200":
+          description: Moderation queue
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ModerationItem"
+
+  /admin/stats:
+    get:
+      operationId: adminGetPlatformStats
+      tags: [admin]
+      summary: Admin - get platform-wide stats
+      responses:
+        "200":
+          description: Platform stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformStats"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+        - message
+
+    # ── Auth ──
+    TelegramAuthInput:
+      type: object
+      required: [telegramData]
+      properties:
+        telegramData:
+          type: object
+          description: Telegram login widget data
+          properties:
+            id:
+              type: integer
+            first_name:
+              type: string
+            last_name:
+              type: ["string", "null"]
+            username:
+              type: ["string", "null"]
+            photo_url:
+              type: ["string", "null"]
+            auth_date:
+              type: integer
+            hash:
+              type: string
+          required: [id, first_name, auth_date, hash]
+
+    AuthResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        user:
+          $ref: "#/components/schemas/User"
+      required:
+        - accessToken
+        - user
+
+    # ── User ──
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        telegramId:
+          type: integer
+        username:
+          type: string
+        displayName:
+          type: string
+        avatarUrl:
+          type: ["string", "null"]
+        bio:
+          type: ["string", "null"]
+        location:
+          type: ["string", "null"]
+        role:
+          type: string
+          enum: [buyer, creator, admin]
+        isVerified:
+          type: boolean
+        isActive:
+          type: boolean
+        followerCount:
+          type: integer
+        followingCount:
+          type: integer
+        createdAt:
+          type: string
+      required:
+        - id
+        - telegramId
+        - username
+        - displayName
+        - role
+        - isVerified
+        - isActive
+        - followerCount
+        - followingCount
+        - createdAt
+
+    ProfileUpdate:
+      type: object
+      properties:
+        displayName:
+          type: string
+        bio:
+          type: string
+        location:
+          type: string
+        avatarUrl:
+          type: string
+
+    # ── Creator ──
+    CreatorStorefront:
+      type: object
+      properties:
+        id:
+          type: string
+        username:
+          type: string
+        displayName:
+          type: string
+        avatarUrl:
+          type: ["string", "null"]
+        bio:
+          type: ["string", "null"]
+        location:
+          type: ["string", "null"]
+        isVerified:
+          type: boolean
+        followerCount:
+          type: integer
+        isFollowing:
+          type: boolean
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProductCard"
+        services:
+          type: array
+          items:
+            $ref: "#/components/schemas/ServiceCard"
+        posts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Post"
+        subscriptionSettings:
+          $ref: "#/components/schemas/SubscriptionSettings"
+        totalSales:
+          type: integer
+        avgRating:
+          type: number
+      required:
+        - id
+        - username
+        - displayName
+        - isVerified
+        - followerCount
+        - isFollowing
+        - totalSales
+        - avgRating
+
+    CreatorCard:
+      type: object
+      properties:
+        id:
+          type: string
+        username:
+          type: string
+        displayName:
+          type: string
+        avatarUrl:
+          type: ["string", "null"]
+        isVerified:
+          type: boolean
+        followerCount:
+          type: integer
+        productCount:
+          type: integer
+        isFollowing:
+          type: boolean
+      required:
+        - id
+        - username
+        - displayName
+        - isVerified
+        - followerCount
+        - productCount
+        - isFollowing
+
+    # ── Verification ──
+    VerificationApplicationInput:
+      type: object
+      required: [profilePhotoUrl, selfiePhotoUrl]
+      properties:
+        profilePhotoUrl:
+          type: string
+        selfiePhotoUrl:
+          type: string
+        paymentProof:
+          type: string
+
+    VerificationApplication:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        status:
+          type: string
+          enum: [pending, approved, rejected, payment_pending]
+        profilePhotoUrl:
+          type: string
+        selfiePhotoUrl:
+          type: string
+        rejectionReason:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        reviewedAt:
+          type: ["string", "null"]
+      required:
+        - id
+        - userId
+        - status
+        - profilePhotoUrl
+        - selfiePhotoUrl
+        - createdAt
+
+    # ── Products ──
+    ProductCard:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        thumbnailUrl:
+          type: ["string", "null"]
+        price:
+          type: number
+        isFree:
+          type: boolean
+        avgRating:
+          type: number
+        reviewCount:
+          type: integer
+        salesCount:
+          type: integer
+        category:
+          type: string
+        creatorId:
+          type: string
+        creatorName:
+          type: string
+        creatorVerified:
+          type: boolean
+        createdAt:
+          type: string
+      required:
+        - id
+        - title
+        - price
+        - isFree
+        - avgRating
+        - reviewCount
+        - salesCount
+        - category
+        - creatorId
+        - creatorName
+        - creatorVerified
+        - createdAt
+
+    Product:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        thumbnailUrl:
+          type: ["string", "null"]
+        fileUrl:
+          type: ["string", "null"]
+        price:
+          type: number
+        isFree:
+          type: boolean
+        category:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        status:
+          type: string
+          enum: [draft, published, archived, suspended]
+        avgRating:
+          type: number
+        reviewCount:
+          type: integer
+        salesCount:
+          type: integer
+        viewCount:
+          type: integer
+        creatorId:
+          type: string
+        creatorName:
+          type: string
+        creatorVerified:
+          type: boolean
+        creatorAvatarUrl:
+          type: ["string", "null"]
+        reviews:
+          type: array
+          items:
+            $ref: "#/components/schemas/Review"
+        isStaffPick:
+          type: boolean
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - title
+        - description
+        - price
+        - isFree
+        - category
+        - status
+        - avgRating
+        - reviewCount
+        - salesCount
+        - viewCount
+        - creatorId
+        - creatorName
+        - creatorVerified
+        - isStaffPick
+        - createdAt
+        - updatedAt
+
+    ProductInput:
+      type: object
+      required: [title, description, category, price]
+      properties:
+        title:
+          type: string
+          minLength: 3
+          maxLength: 100
+        description:
+          type: string
+          minLength: 10
+        category:
+          type: string
+        price:
+          type: number
+          minimum: 0
+        isFree:
+          type: boolean
+        tags:
+          type: array
+          items:
+            type: string
+        thumbnailUrl:
+          type: string
+        fileUrl:
+          type: string
+
+    ProductUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        category:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        thumbnailUrl:
+          type: string
+        fileUrl:
+          type: string
+        status:
+          type: string
+
+    ProductList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProductCard"
+        total:
+          type: integer
+        page:
+          type: integer
+        totalPages:
+          type: integer
+      required:
+        - items
+        - total
+        - page
+        - totalPages
+
+    Review:
+      type: object
+      properties:
+        id:
+          type: string
+        productId:
+          type: string
+        userId:
+          type: string
+        userName:
+          type: string
+        userAvatarUrl:
+          type: ["string", "null"]
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        comment:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required:
+        - id
+        - productId
+        - userId
+        - userName
+        - rating
+        - createdAt
+
+    ReviewInput:
+      type: object
+      required: [rating]
+      properties:
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        comment:
+          type: string
+
+    # ── Services ──
+    ServiceCard:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        thumbnailUrl:
+          type: ["string", "null"]
+        price:
+          type: number
+        deliveryDays:
+          type: integer
+        avgRating:
+          type: number
+        reviewCount:
+          type: integer
+        category:
+          type: string
+        creatorId:
+          type: string
+        creatorName:
+          type: string
+        creatorVerified:
+          type: boolean
+      required:
+        - id
+        - title
+        - price
+        - deliveryDays
+        - avgRating
+        - reviewCount
+        - category
+        - creatorId
+        - creatorName
+        - creatorVerified
+
+    Service:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        requirements:
+          type: string
+        thumbnailUrl:
+          type: ["string", "null"]
+        price:
+          type: number
+        deliveryDays:
+          type: integer
+        category:
+          type: string
+        status:
+          type: string
+          enum: [draft, published, paused, archived, suspended]
+        avgRating:
+          type: number
+        reviewCount:
+          type: integer
+        creatorId:
+          type: string
+        creatorName:
+          type: string
+        creatorVerified:
+          type: boolean
+        creatorAvatarUrl:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required:
+        - id
+        - title
+        - description
+        - requirements
+        - price
+        - deliveryDays
+        - category
+        - status
+        - avgRating
+        - reviewCount
+        - creatorId
+        - creatorName
+        - creatorVerified
+        - createdAt
+
+    ServiceInput:
+      type: object
+      required: [title, description, category, price, deliveryDays, requirements]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+        price:
+          type: number
+          minimum: 10
+        deliveryDays:
+          type: integer
+          minimum: 1
+        requirements:
+          type: string
+        thumbnailUrl:
+          type: string
+
+    ServiceUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        deliveryDays:
+          type: integer
+        requirements:
+          type: string
+        status:
+          type: string
+
+    ServiceRequest:
+      type: object
+      properties:
+        id:
+          type: string
+        serviceId:
+          type: string
+        serviceTitle:
+          type: string
+        buyerId:
+          type: string
+        buyerName:
+          type: string
+        creatorId:
+          type: string
+        creatorName:
+          type: string
+        brief:
+          type: string
+        referenceUrls:
+          type: array
+          items:
+            type: string
+        price:
+          type: number
+        status:
+          type: string
+          enum: [pending, in_progress, delivered, revision_requested, completed, declined, cancelled, disputed, expired]
+        deliveryDeadline:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required:
+        - id
+        - serviceId
+        - serviceTitle
+        - buyerId
+        - buyerName
+        - creatorId
+        - creatorName
+        - brief
+        - price
+        - status
+        - createdAt
+
+    ServiceRequestInput:
+      type: object
+      required: [brief]
+      properties:
+        brief:
+          type: string
+          minLength: 50
+          maxLength: 2000
+        referenceUrls:
+          type: array
+          items:
+            type: string
+
+    # ── Posts ──
+    Post:
+      type: object
+      properties:
+        id:
+          type: string
+        content:
+          type: ["string", "null"]
+        mediaUrls:
+          type: array
+          items:
+            type: string
+        mediaType:
+          type: ["string", "null"]
+          enum: ["image", "video", null]
+        visibility:
+          type: string
+          enum: [public, subscribers_only]
+        hasContentWarning:
+          type: boolean
+        contentWarningText:
+          type: ["string", "null"]
+        likeCount:
+          type: integer
+        commentCount:
+          type: integer
+        isLiked:
+          type: boolean
+        isLocked:
+          type: boolean
+        creatorId:
+          type: string
+        creatorName:
+          type: string
+        creatorUsername:
+          type: string
+        creatorAvatarUrl:
+          type: ["string", "null"]
+        creatorVerified:
+          type: boolean
+        createdAt:
+          type: string
+      required:
+        - id
+        - visibility
+        - hasContentWarning
+        - likeCount
+        - commentCount
+        - isLiked
+        - isLocked
+        - creatorId
+        - creatorName
+        - creatorUsername
+        - creatorVerified
+        - createdAt
+
+    PostInput:
+      type: object
+      properties:
+        content:
+          type: string
+          maxLength: 5000
+        mediaUrls:
+          type: array
+          items:
+            type: string
+        mediaType:
+          type: string
+          enum: [image, video]
+        visibility:
+          type: string
+          enum: [public, subscribers_only]
+          default: public
+        hasContentWarning:
+          type: boolean
+        contentWarningText:
+          type: string
+
+    PostUpdate:
+      type: object
+      properties:
+        content:
+          type: string
+        hasContentWarning:
+          type: boolean
+        contentWarningText:
+          type: string
+
+    Comment:
+      type: object
+      properties:
+        id:
+          type: string
+        postId:
+          type: string
+        userId:
+          type: string
+        userName:
+          type: string
+        userAvatarUrl:
+          type: ["string", "null"]
+        userVerified:
+          type: boolean
+        content:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - postId
+        - userId
+        - userName
+        - userVerified
+        - content
+        - createdAt
+
+    CommentInput:
+      type: object
+      required: [content]
+      properties:
+        content:
+          type: string
+          minLength: 1
+          maxLength: 1000
+
+    # ── Subscriptions ──
+    SubscriptionSettings:
+      type: object
+      properties:
+        isEnabled:
+          type: boolean
+        monthlyPrice:
+          type: number
+        welcomeMessage:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        subscriberCount:
+          type: integer
+      required:
+        - isEnabled
+        - monthlyPrice
+        - subscriberCount
+
+    SubscriptionSettingsInput:
+      type: object
+      required: [isEnabled, monthlyPrice]
+      properties:
+        isEnabled:
+          type: boolean
+        monthlyPrice:
+          type: number
+          minimum: 10
+        welcomeMessage:
+          type: string
+        description:
+          type: string
+
+    Subscription:
+      type: object
+      properties:
+        id:
+          type: string
+        creatorId:
+          type: string
+        creatorName:
+          type: string
+        creatorAvatarUrl:
+          type: ["string", "null"]
+        price:
+          type: number
+        status:
+          type: string
+          enum: [active, cancelled, expired, grace_period]
+        currentPeriodStart:
+          type: string
+        currentPeriodEnd:
+          type: string
+        cancelledAt:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required:
+        - id
+        - creatorId
+        - creatorName
+        - price
+        - status
+        - currentPeriodStart
+        - currentPeriodEnd
+        - createdAt
+
+    # ── Payments / Orders ──
+    Order:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [product, service, subscription, verification]
+        itemId:
+          type: string
+        itemTitle:
+          type: string
+        buyerId:
+          type: string
+        amount:
+          type: number
+        fee:
+          type: number
+        total:
+          type: number
+        reference:
+          type: string
+        status:
+          type: string
+          enum: [initiated, waiting_for_payment, payment_sent, waiting_for_verification, matching, awaiting_approval, completed, rejected, cancelled, expired]
+        telebirrPhone:
+          type: string
+        cbeAccount:
+          type: string
+        proofScreenshotUrl:
+          type: ["string", "null"]
+        transactionId:
+          type: ["string", "null"]
+        matchScore:
+          type: ["number", "null"]
+        matchDetails:
+          $ref: "#/components/schemas/MatchDetails"
+        createdAt:
+          type: string
+        completedAt:
+          type: ["string", "null"]
+      required:
+        - id
+        - type
+        - itemId
+        - itemTitle
+        - buyerId
+        - amount
+        - fee
+        - total
+        - reference
+        - status
+        - telebirrPhone
+        - cbeAccount
+        - createdAt
+
+    PurchaseInput:
+      type: object
+      properties:
+        couponCode:
+          type: string
+
+    PaymentProofInput:
+      type: object
+      required: [transactionId, screenshotUrl]
+      properties:
+        transactionId:
+          type: string
+        screenshotUrl:
+          type: string
+        notes:
+          type: string
+
+    SmsForwardInput:
+      type: object
+      required: [rawSms]
+      properties:
+        rawSms:
+          type: string
+        sender:
+          type: string
+
+    PaymentVerification:
+      type: object
+      properties:
+        orderId:
+          type: string
+        reference:
+          type: string
+        buyerName:
+          type: string
+        itemTitle:
+          type: string
+        amount:
+          type: number
+        proofScreenshotUrl:
+          type: ["string", "null"]
+        buyerTransactionId:
+          type: ["string", "null"]
+        smsTransactionId:
+          type: ["string", "null"]
+        smsAmount:
+          type: ["number", "null"]
+        smsReference:
+          type: ["string", "null"]
+        matchScore:
+          type: ["number", "null"]
+        matchDetails:
+          $ref: "#/components/schemas/MatchDetails"
+        status:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - orderId
+        - reference
+        - buyerName
+        - itemTitle
+        - amount
+        - matchDetails
+        - status
+        - createdAt
+
+    # ── Wallet ──
+    Wallet:
+      type: object
+      properties:
+        creatorId:
+          type: string
+        availableBalance:
+          type: number
+        pendingBalance:
+          type: number
+        totalBalance:
+          type: number
+        totalEarned:
+          type: number
+        totalWithdrawn:
+          type: number
+        thisMonthEarnings:
+          type: number
+        canWithdraw:
+          type: boolean
+        minWithdrawal:
+          type: number
+      required:
+        - creatorId
+        - availableBalance
+        - pendingBalance
+        - totalBalance
+        - totalEarned
+        - totalWithdrawn
+        - thisMonthEarnings
+        - canWithdraw
+        - minWithdrawal
+
+    WalletTransaction:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [product_sale, service_sale, service_completed, subscription_payment, withdrawal, refund_deduction, admin_credit, admin_debit]
+        direction:
+          type: string
+          enum: [credit, debit]
+        amount:
+          type: number
+        description:
+          type: string
+        referenceId:
+          type: ["string", "null"]
+        balanceAfter:
+          type: number
+        createdAt:
+          type: string
+      required:
+        - id
+        - type
+        - direction
+        - amount
+        - description
+        - balanceAfter
+        - createdAt
+
+    WithdrawalInput:
+      type: object
+      required: [amount, bankName, accountNumber, accountName]
+      properties:
+        amount:
+          type: number
+          minimum: 500
+        bankName:
+          type: string
+          enum: [telebirr, cbe, abyssinia, awash, dashen, wegagen, united, berhan, nib, buna]
+        accountNumber:
+          type: string
+        accountName:
+          type: string
+
+    Withdrawal:
+      type: object
+      properties:
+        id:
+          type: string
+        creatorId:
+          type: string
+        amount:
+          type: number
+        bankName:
+          type: string
+        accountNumber:
+          type: string
+        accountName:
+          type: string
+        status:
+          type: string
+          enum: [pending, approved, rejected, processing, completed]
+        adminNote:
+          type: ["string", "null"]
+        requestedAt:
+          type: string
+        processedAt:
+          type: ["string", "null"]
+      required:
+        - id
+        - creatorId
+        - amount
+        - bankName
+        - accountNumber
+        - accountName
+        - status
+        - requestedAt
+
+    # ── Messages ──
+    Conversation:
+      type: object
+      properties:
+        id:
+          type: string
+        otherUserId:
+          type: string
+        otherUserName:
+          type: string
+        otherUserAvatarUrl:
+          type: ["string", "null"]
+        otherUserVerified:
+          type: boolean
+        lastMessage:
+          type: ["string", "null"]
+        lastMessageAt:
+          type: ["string", "null"]
+        unreadCount:
+          type: integer
+      required:
+        - id
+        - otherUserId
+        - otherUserName
+        - otherUserVerified
+        - unreadCount
+
+    Message:
+      type: object
+      properties:
+        id:
+          type: string
+        conversationId:
+          type: string
+        senderId:
+          type: string
+        senderName:
+          type: string
+        senderAvatarUrl:
+          type: ["string", "null"]
+        content:
+          type: ["string", "null"]
+        imageUrls:
+          type: array
+          items:
+            type: string
+        isRead:
+          type: boolean
+        createdAt:
+          type: string
+      required:
+        - id
+        - conversationId
+        - senderId
+        - senderName
+        - isRead
+        - createdAt
+
+    MessageInput:
+      type: object
+      required: [recipientId]
+      properties:
+        recipientId:
+          type: string
+        content:
+          type: string
+        imageUrls:
+          type: array
+          items:
+            type: string
+
+    # ── Notifications ──
+    Notification:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+        title:
+          type: string
+        message:
+          type: string
+        isRead:
+          type: boolean
+        relatedId:
+          type: ["string", "null"]
+        relatedType:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required:
+        - id
+        - type
+        - title
+        - message
+        - isRead
+        - createdAt
+
+    MarkReadInput:
+      type: object
+      properties:
+        notificationIds:
+          type: array
+          items:
+            type: string
+        markAll:
+          type: boolean
+
+    UnreadCount:
+      type: object
+      properties:
+        count:
+          type: integer
+      required:
+        - count
+
+    # ── Search ──
+    SearchResults:
+      type: object
+      properties:
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProductCard"
+        creators:
+          type: array
+          items:
+            $ref: "#/components/schemas/CreatorCard"
+        services:
+          type: array
+          items:
+            $ref: "#/components/schemas/ServiceCard"
+        totalProducts:
+          type: integer
+        totalCreators:
+          type: integer
+        totalServices:
+          type: integer
+      required:
+        - products
+        - creators
+        - services
+        - totalProducts
+        - totalCreators
+        - totalServices
+
+    # ── Categories ──
+    Category:
+      type: object
+      properties:
+        slug:
+          type: string
+        name:
+          type: string
+        icon:
+          type: string
+        description:
+          type: string
+        productCount:
+          type: integer
+      required:
+        - slug
+        - name
+        - icon
+        - description
+        - productCount
+
+    # ── Livestreams ──
+    Livestream:
+      type: object
+      properties:
+        id:
+          type: string
+        creatorId:
+          type: string
+        creatorName:
+          type: string
+        creatorAvatarUrl:
+          type: ["string", "null"]
+        title:
+          type: ["string", "null"]
+        visibility:
+          type: string
+          enum: [public, subscribers_only]
+        status:
+          type: string
+          enum: [active, ended]
+        viewerCount:
+          type: integer
+        duration:
+          type: integer
+        streamUrl:
+          type: ["string", "null"]
+        startedAt:
+          type: string
+        endedAt:
+          type: ["string", "null"]
+      required:
+        - id
+        - creatorId
+        - creatorName
+        - visibility
+        - status
+        - viewerCount
+        - duration
+        - startedAt
+
+    LivestreamInput:
+      type: object
+      required: [visibility]
+      properties:
+        title:
+          type: string
+        visibility:
+          type: string
+          enum: [public, subscribers_only]
+
+    # ── Dashboard ──
+    DashboardStats:
+      type: object
+      properties:
+        todayViews:
+          type: integer
+        todaySales:
+          type: integer
+        todayEarnings:
+          type: number
+        totalProducts:
+          type: integer
+        totalServices:
+          type: integer
+        totalFollowers:
+          type: integer
+        totalSubscribers:
+          type: integer
+        pendingRequests:
+          type: integer
+        availableBalance:
+          type: number
+      required:
+        - todayViews
+        - todaySales
+        - todayEarnings
+        - totalProducts
+        - totalServices
+        - totalFollowers
+        - totalSubscribers
+        - pendingRequests
+        - availableBalance
+
+    EarningsPoint:
+      type: object
+      properties:
+        date:
+          type: string
+        earnings:
+          type: number
+        sales:
+          type: integer
+      required:
+        - date
+        - earnings
+        - sales
+
+    LibraryItem:
+      type: object
+      properties:
+        id:
+          type: string
+        productId:
+          type: string
+        title:
+          type: string
+        thumbnailUrl:
+          type: ["string", "null"]
+        fileUrl:
+          type: ["string", "null"]
+        creatorName:
+          type: string
+        purchasedAt:
+          type: string
+        hasUpdate:
+          type: boolean
+      required:
+        - id
+        - productId
+        - title
+        - creatorName
+        - purchasedAt
+        - hasUpdate
+
+    # ── Reports ──
+    ReportInput:
+      type: object
+      required: [contentType, contentId, reason]
+      properties:
+        contentType:
+          type: string
+          enum: [product, service, post, comment, user]
+        contentId:
+          type: string
+        reason:
+          type: string
+          enum: [copyright, inappropriate, fraud, spam, harassment, other]
+        notes:
+          type: string
+
+    # ── Admin ──
+    AdminUserList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/User"
+        total:
+          type: integer
+        page:
+          type: integer
+        totalPages:
+          type: integer
+      required:
+        - items
+        - total
+        - page
+        - totalPages
+
+    AdminActionInput:
+      type: object
+      required: [reason]
+      properties:
+        reason:
+          type: string
+
+    AdminRejectInput:
+      type: object
+      required: [reason]
+      properties:
+        reason:
+          type: string
+        notes:
+          type: string
+
+    ModerationItem:
+      type: object
+      properties:
+        id:
+          type: string
+        contentType:
+          type: string
+        contentId:
+          type: string
+        contentTitle:
+          type: string
+        reportCount:
+          type: integer
+        topReason:
+          type: string
+        status:
+          type: string
+          enum: [pending, reviewed, dismissed, removed]
+        createdAt:
+          type: string
+      required:
+        - id
+        - contentType
+        - contentId
+        - contentTitle
+        - reportCount
+        - topReason
+        - status
+        - createdAt
+
+    MatchDetails:
+      type: object
+      properties:
+        referenceMatch:
+          type: boolean
+        amountMatch:
+          type: boolean
+        amountDifference:
+          type: number
+        smsDate:
+          type: ["string", "null"]
+        confidence:
+          type: ["string", "null"]
+          enum: ["high", "medium", "low", null]
+
+    PlatformStats:
+      type: object
+      properties:
+        totalUsers:
+          type: integer
+        totalCreators:
+          type: integer
+        verifiedCreators:
+          type: integer
+        totalProducts:
+          type: integer
+        totalTransactions:
+          type: integer
+        totalGmv:
+          type: number
+        totalRevenue:
+          type: number
+        pendingVerifications:
+          type: integer
+        pendingPayments:
+          type: integer
+        pendingWithdrawals:
+          type: integer
+        pendingModerations:
+          type: integer
+        activeStreams:
+          type: integer
+      required:
+        - totalUsers
+        - totalCreators
+        - verifiedCreators
+        - totalProducts
+        - totalTransactions
+        - totalGmv
+        - totalRevenue
+        - pendingVerifications
+        - pendingPayments
+        - pendingWithdrawals
+        - pendingModerations
+        - activeStreams

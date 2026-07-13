@@ -1,0 +1,237 @@
+BOT FLOW 4: VIEW PRODUCT
+text
+User taps product → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📦 {Product Title}                                        │
+│  by {Creator} ✅                                           │
+│  📂 {Category} · ⭐ {Rating} ({reviews} reviews)          │
+│  💰 Price: {price} ETB                                     │
+│                                                             │
+│  {Description}                                              │
+│                                                             │
+│  📁 {files_count} files · {total_size} total              │
+│                                                             │
+│  [🛒 Buy Now · {total_with_fee} ETB]                      │
+│  [👤 View Creator]                                         │
+│  [❤️ Follow Creator]  [⚠️ Report]                         │
+│  [🔙 Back]  [🏠 Menu]                                     │
+└─────────────────────────────────────────────────────────────┘
+
+If already purchased:
+┌─────────────────────────────────────────────────────────────┐
+│  📦 {Product Title}                                        │
+│  by {Creator} ✅                                           │
+│                                                             │
+│  [📥 Download]  [⭐ Leave Review]  [💬 Message]           │
+│  [🔙 Back]  [🏠 Menu]                                     │
+└─────────────────────────────────────────────────────────────┘
+BOT FLOW 5: PURCHASE PRODUCT (COMPLETE PAYMENT FLOW)
+Step 1: Checkout
+
+text
+User taps [🛒 Buy Now] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🧾 Checkout                                              │
+│                                                             │
+│  📦 {Product Title}                                        │
+│  💰 Price: {price}.00 ETB                                  │
+│  📋 Service fee (7.5%): +{fee}.00 ETB                     │
+│  ───────────────────────────────────────────────────────── │
+│  💳 Total: {total}.00 ETB                                 │
+│                                                             │
+│  [💳 Pay with Telebirr]  [🏦 Pay with CBE]                │
+│  [🎟️ Enter Coupon]  [❌ Cancel]                           │
+└─────────────────────────────────────────────────────────────┘
+Step 2: Coupon (Optional)
+
+text
+User taps [🎟️ Enter Coupon] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Enter your coupon code:                                   │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [Type coupon code...]                             │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  [✅ Apply]  [❌ Cancel]                                   │
+└─────────────────────────────────────────────────────────────┘
+
+If valid: "✅ Coupon applied! You save {amount} ETB. New total: {new_total} ETB"
+If invalid: "❌ Invalid or expired coupon code. Please try again."
+Step 3: Payment Instructions
+
+text
+User taps [💳 Pay with Telebirr] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  💳 Payment Instructions                                   │
+│                                                             │
+│  Send {total} ETB to:                                      │
+│  📱 Telebirr: 09XX-XXX-XXX                                │
+│  📝 Reference: SERA-{random_code}                         │
+│                                                             │
+│  ⚠️ Include the reference number when sending.            │
+│                                                             │
+│  After payment, tap:                                      │
+│  [✅ I've Paid]  [❌ Cancel Order]                         │
+└─────────────────────────────────────────────────────────────┘
+Step 4: Submit Payment Proof
+
+text
+User taps [✅ I've Paid] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📸 Submit Payment Proof                                   │
+│                                                             │
+│  Upload screenshot:                                        │
+│  [📤 Upload Screenshot]                                    │
+│                                                             │
+│  Transaction ID:                                           │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [Type TXN ID...]                                  │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  [✅ Submit]  [🔙 Back]                                   │
+└─────────────────────────────────────────────────────────────┘
+Step 5: Verification Submitted
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  ⏳ Payment submitted for verification!                    │
+│                                                             │
+│  We'll verify your payment and notify you.                 │
+│                                                             │
+│  [🏠 Menu]                                                 │
+└─────────────────────────────────────────────────────────────┘
+Step 6: Payment Approved (AUTO — after admin approval)
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  🎉 Payment confirmed!                                     │
+│                                                             │
+│  📦 Here's your purchase:                                  │
+│  [📎 {file1}]                                              │
+│  [📎 {file2}]                                              │
+│                                                             │
+│  Also available in your web library.                       │
+│                                                             │
+│  [⭐ Rate Product]  [💬 Message Creator]  [🏠 Menu]       │
+└─────────────────────────────────────────────────────────────┘
+BOT FLOW 6: CREATOR — ADD PRODUCT
+Step 1: Title
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📦 New Product                                            │
+│                                                             │
+│  Step 1/5: What's the title? (3-100 chars)                │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [Type title here...]                              │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  [✅ Next]  [❌ Cancel]                                    │
+└─────────────────────────────────────────────────────────────┘
+Step 2: Description
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Step 2/5: Write a description. (10-5000 chars)            │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [Type description here...]                         │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  [✅ Next]  [🔙 Back]  [❌ Cancel]                        │
+└─────────────────────────────────────────────────────────────┘
+Step 3: Category
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Step 3/5: Choose a category:                              │
+│                                                             │
+│  [📚 Education]  [💼 Business]  [🎨 Design]               │
+│  [📸 Photography] [🎵 Music]  [💻 Software]               │
+│  [✍️ Writing]   [🖼️ Art]    [🎬 Video]                   │
+│  [📄 Templates]  [🤖 AI Resources] [📦 Other]             │
+│                                                             │
+│  [🔙 Back]  [❌ Cancel]                                    │
+└─────────────────────────────────────────────────────────────┘
+Step 4: Price
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Step 4/5: Set the price.                                  │
+│                                                             │
+│  Quick options:                                             │
+│  [50 ETB] [100 ETB] [150 ETB] [200 ETB] [300 ETB]         │
+│  [500 ETB] [1000 ETB] [🆓 Free]                           │
+│                                                             │
+│  Or type custom:                                            │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [150]                                             │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  [🔙 Back]  [❌ Cancel]                                    │
+└─────────────────────────────────────────────────────────────┘
+Step 5: Upload Files
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Step 5/5: Send me the product file(s).                    │
+│                                                             │
+│  You can send up to 10 files. Type 'done' when finished.   │
+│                                                             │
+│  [📤 Upload File]  [📤 Upload File]  [📤 Upload File]    │
+│                                                             │
+│  Uploaded:                                                  │
+│  ✅ {file1} ({size})                                        │
+│  ✅ {file2} ({size})                                        │
+│                                                             │
+│  [✅ Done]  [🔙 Back]  [❌ Cancel]                         │
+└─────────────────────────────────────────────────────────────┘
+Step 6: Review & Publish
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📦 Product Summary:                                       │
+│                                                             │
+│  📝 Title: {title}                                          │
+│  📂 Category: {category}                                    │
+│  💰 Price: {price} ETB                                      │
+│  📁 Files: {count} files ({total_size})                     │
+│                                                             │
+│  [🚀 Publish Now]  [📝 Save as Draft]                      │
+│  [✏️ Edit]  [❌ Discard]                                   │
+└─────────────────────────────────────────────────────────────┘
+Step 7: Success
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  ✅ Product published! 🎉                                  │
+│                                                             │
+│  Followers have been notified.                              │
+│                                                             │
+│  [📦 My Products]  [➕ Add Another]  [🏠 Menu]            │
+└─────────────────────────────────────────────────────────────┘

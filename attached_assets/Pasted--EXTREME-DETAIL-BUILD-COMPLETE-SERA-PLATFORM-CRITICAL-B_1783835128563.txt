@@ -1,0 +1,174 @@
+## 🚨 EXTREME DETAIL BUILD — COMPLETE SERA PLATFORM
+
+### ⚠️ CRITICAL: BUILD EVERYTHING FROM THIS PROMPT
+
+You are building the COMPLETE SERA platform. All 21 chunks of the specification must be implemented.
+
+**NO shortcuts. NO placeholders. NO "TODO" comments. EVERYTHING must work.**
+
+---
+
+## 📋 WHAT'S ALREADY BUILT (DO NOT TOUCH):
+
+1. Project structure (frontend/ + backend/)
+2. Next.js setup with TypeScript + Tailwind
+3. FastAPI setup with Prisma
+4. Basic authentication (JWT)
+5. Landing page (needs redesign)
+
+---
+
+## 🎨 PART 1: REDESIGN FRONTEND TO LINEAR-STYLE
+
+### MANDATORY DESIGN SYSTEM:
+
+**COLORS (STRICT — NO EXCEPTIONS):**
+Primary: #4F46E5 (Indigo)
+Primary Hover: #4338CA
+Primary Light: #EEF2FF
+Background: #FAFAFA
+Surface: #FFFFFF
+Text Primary: #111827 (Almost black)
+Text Secondary: #6B7280 (Gray)
+Text Muted: #9CA3AF (Light gray)
+Border: #E5E7EB (Light gray)
+Success: #059669
+Error: #DC2626
+Warning: #D97706
+
+text
+
+**TYPOGRAPHY:**
+Font: Inter (Google Fonts — MUST IMPORT)
+Headings:
+h1: 32px, font-weight: 600, line-height: 1.2
+h2: 24px, font-weight: 600, line-height: 1.3
+h3: 18px, font-weight: 500, line-height: 1.4
+Body: 14px, font-weight: 400, line-height: 1.5
+Small: 12px, font-weight: 400, line-height: 1.5
+
+text
+
+**COMPONENT STYLES:**
+
+**Button Primary:**
+```css
+background: #4F46E5;
+color: #FFFFFF;
+padding: 10px 24px;
+border-radius: 8px;
+font-weight: 500;
+font-size: 14px;
+transition: all 0.2s;
+hover: background: #4338CA;
+disabled: opacity: 0.5;
+Button Secondary:
+
+css
+background: transparent;
+color: #111827;
+padding: 10px 24px;
+border-radius: 8px;
+border: 1px solid #E5E7EB;
+font-weight: 500;
+font-size: 14px;
+transition: all 0.2s;
+hover: background: #F9FAFB;
+Card:
+
+css
+background: #FFFFFF;
+border: 1px solid #E5E7EB;
+border-radius: 12px;
+padding: 24px;
+box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+Input:
+
+css
+border: 1px solid #E5E7EB;
+border-radius: 8px;
+padding: 10px 16px;
+font-size: 14px;
+focus: ring-2 ring-[#4F46E5];
+focus: border-transparent;
+outline: none;
+WHAT TO REMOVE:
+❌ ALL gradients (bg-gradient-*)
+
+❌ ALL heavy shadows (shadow-lg, shadow-2xl, shadow-xl)
+
+❌ ALL rounded-full (use rounded-lg max)
+
+❌ ALL blue-600, purple-600 (use #4F46E5)
+
+❌ ALL emoji icons (use Lucide Icons)
+
+WHAT TO ADD:
+✅ bg-[#FAFAFA] for page backgrounds
+
+✅ bg-white for cards
+
+✅ text-[#111827] for primary text
+
+✅ text-[#6B7280] for secondary text
+
+✅ shadow-sm for cards
+
+✅ rounded-lg for components
+
+✅ Inter font from Google Fonts
+
+✅ Lucide Icons for all icons
+
+🤖 PART 2: TELEGRAM BOT — COMPLETE BUILD
+FILE STRUCTURE:
+text
+bot/
+├── __init__.py
+├── main.py
+├── config.py
+├── handlers/
+│   ├── __init__.py
+│   ├── start.py
+│   ├── menu.py
+│   ├── explore.py
+│   ├── store.py
+│   ├── wallet.py
+│   ├── posts.py
+│   ├── messages.py
+│   ├── payments.py
+│   ├── verification.py
+│   └── livestream.py
+├── keyboards/
+│   ├── __init__.py
+│   ├── inline.py
+│   └── reply.py
+├── states/
+│   ├── __init__.py
+│   └── fsm.py
+├── utils/
+│   ├── __init__.py
+│   ├── storage.py
+│   └── payments.py
+└── requirements.txt
+BOT REQUIREMENTS:
+1. ALL BUTTONS — RULE:
+Users NEVER type except:
+
+Search queries
+
+Product titles
+
+Post content
+
+Messages
+
+Coupon codes
+
+Custom amounts
+
+2. NO DEAD ENDS — RULE:
+Every screen has: [🔙 Back] or [🏠 Main Menu] or both.
+
+3. CLEAR ERROR MESSAGES — RULE:
+Every error tells user WHAT went wrong and HOW to fix it.

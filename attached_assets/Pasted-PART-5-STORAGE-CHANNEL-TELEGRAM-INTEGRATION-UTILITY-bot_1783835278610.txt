@@ -1,0 +1,361 @@
+PART 5: STORAGE CHANNEL — TELEGRAM INTEGRATION
+UTILITY: bot/utils/storage.py
+python
+import os
+import json
+from typing import Dict, Any
+from aiogram import Bot
+from aiogram.types import InputFile, FSInputFile
+
+class TelegramStorage:
+    """
+    Uploads ALL files to a private Telegram channel with metadata.
+    Every file has a structured caption for identification.
+    """
+    
+    def __init__(self, bot: Bot, channel_id: str):
+        self.bot = bot
+        self.channel_id = channel_id
+    
+    async def upload_product_file(
+        self, 
+        file_path: str, 
+        product_id: str, 
+        creator_id: str, 
+        filename: str,
+        file_size: int
+    ) -> str:
+        """Upload product file to storage channel"""
+        caption = f"""[PRODUCT_FILE]
+ID: {product_id}
+Creator: {creator_id}
+Name: {filename}
+Size: {file_size} bytes
+Uploaded: {self._timestamp()}
+"""
+        return await self._upload(file_path, caption)
+    
+    async def upload_verification_photo(
+        self,
+        file_path: str,
+        user_id: str,
+        photo_type: str  # "FACE" or "SELFIE"
+    ) -> str:
+        """Upload verification photo"""
+        caption = f"""[VERIFICATION_PHOTO]
+User: {user_id}
+Type: {photo_type}
+Uploaded: {self._timestamp()}
+"""
+        return await self._upload(file_path, caption)
+    
+    async def upload_payment_receipt(
+        self,
+        file_path: str,
+        payment_id: str,
+        buyer_id: str,
+        amount: str
+    ) -> str:
+        """Upload payment receipt"""
+        caption = f"""[PAYMENT_RECEIPT]
+Payment: {payment_id}
+Buyer: {buyer_id}
+Amount: {amount} ETB
+Uploaded: {self._timestamp()}
+"""
+        return await self._upload(file_path, caption)
+    
+    async def upload_service_delivery(
+        self,
+        file_path: str,
+        request_id: str,
+        creator_id: str,
+        buyer_id: str
+    ) -> str:
+        """Upload service delivery files"""
+        caption = f"""[SERVICE_DELIVERY]
+Request: {request_id}
+Creator: {creator_id}
+Buyer: {buyer_id}
+Uploaded: {self._timestamp()}
+"""
+        return await self._upload(file_path, caption)
+    
+    async def upload_dispute_evidence(
+        self,
+        file_path: str,
+        dispute_id: str,
+        user_id: str
+    ) -> str:
+        """Upload dispute evidence"""
+        caption = f"""[DISPUTE_EVIDENCE]
+Dispute: {dispute_id}
+Uploaded By: {user_id}
+Uploaded: {self._timestamp()}
+"""
+        return await self._upload(file_path, caption)
+    
+    async def save_payment_record(
+        self,
+        payment_id: str,
+        data: Dict[str, Any]
+    ) -> str:
+        """Save payment record as JSON"""
+        json_data = json.dumps(data, indent=2)
+        caption = f"""[PAYMENT_RECORD]
+Payment: {payment_id}
+Created: {self._timestamp()}
+"""
+        return await self._upload_text(json_data, caption)
+    
+    async def save_sms_log(self, sms_data: Dict[str, Any]) -> str:
+        """Save SMS log"""
+        json_data = json.dumps(sms_data, indent=2)
+        caption = f"""[SMS_LOG]
+TXN: {sms_data.get('transaction_id', 'UNKNOWN')}
+Amount: {sms_data.get('amount', 'UNKNOWN')} ETB
+Reference: {sms_data.get('reference', 'UNKNOWN')}
+Received: {self._timestamp()}
+"""
+        return await self._upload_text(json_data, caption)
+    
+    async def save_withdrawal_record(
+        self,
+        withdrawal_id: str,
+        data: Dict[str, Any]
+    ) -> str:
+        """Save withdrawal record"""
+        json_data = json.dumps(data, indent=2)
+        caption = f"""[WITHDRAWAL_RECORD]
+Withdrawal: {withdrawal_id}
+Created: {self._timestamp()}
+"""
+        return await self._upload_text(json_data, caption)
+    
+    async def save_audit_record(
+        self,
+        event_type: str,
+        data: Dict[str, Any]
+    ) -> str:
+        """Save audit record"""
+        json_data = json.dumps(data, indent=2)
+        caption = f"""[AUDIT_RECORD]
+Event: {event_type}
+Time: {self._timestamp()}
+"""
+        return await self._upload_text(json_data, caption)
+    
+    async def _upload(self, file_path: str, caption: str) -> str:
+        """Internal upload method"""
+        try:
+            file = FSInputFile(file_path)
+            message = await self.bot.send_document(
+                chat_id=self.channel_id,
+                document=file,
+                caption=caption
+            )
+            return message.document.file_id
+        except Exception as e:
+            logging.error(f"Storage upload failed: {e}")
+            return None
+    
+    async def _upload_text(self, text: str, caption: str) -> str:
+        """Internal text upload method"""
+        try:
+            # Send as text message with caption
+            message = await self.bot.send_message(
+                chat_id=self.channel_id,
+                text=f"{caption}\n\n{text}"
+            )
+            return str(message.message_id)
+        except Exception as e:
+            logging.error(f"Storage text upload failed: {e}")
+            return None
+    
+    def _timestamp(self) -> str:
+        """Get current timestamp"""
+        from datetime import datetime
+        return datetime.utcnow().isoformat()
+🔧 PART 6: PAYMENT SYSTEM — SMS MATCHING ENGINE
+UTILITY: bot/utils/payments.py
+python
+import re
+import logging
+from typing import Dict, Optional, Tuple
+from datetime import datetime, timedelta
+
+class PaymentMatcher:
+    """
+    Matches buyer-submitted payment proof against SMS records.
+    Handles EXACT_MATCH, PARTIAL_MATCH, and NO_MATCH results.
+    """
+    
+    def __init__(self):
+        self.logger = logging.getLogger(__name__)
+    
+    def extract_sms_data(self, sms_text: str) -> Dict[str, any]:
+        """
+        Extract structured data from SMS text.
+        Supports various bank SMS formats.
+        """
+        data = {
+            'transaction_id': None,
+            'amount': None,
+            'reference': None,
+            'sender': None,
+            'timestamp': None,
+            'raw_sms': sms_text
+        }
+        
+        # Pattern: Transaction ID
+        txn_patterns = [
+            r'[Tt]ransaction\s*ID\s*[:#]\s*([A-Z0-9]+)',
+            r'TXN\s*[:#]\s*([A-Z0-9]+)',
+            r'Ref\s*[:#]\s*([A-Z0-9]+)',
+            r'ID\s*[:#]\s*([A-Z0-9]+)'
+        ]
+        for pattern in txn_patterns:
+            match = re.search(pattern, sms_text)
+            if match:
+                data['transaction_id'] = match.group(1).strip()
+                break
+        
+        # Pattern: Amount (ETB)
+        amount_patterns = [
+            r'([\d,]+\.?[\d]*) ETB',
+            r'ETB\s*([\d,]+\.?[\d]*)',
+            r'Birr\s*([\d,]+\.?[\d]*)',
+            r'([\d,]+\.?[\d]*)\s*Birr'
+        ]
+        for pattern in amount_patterns:
+            match = re.search(pattern, sms_text)
+            if match:
+                raw = match.group(1).replace(',', '')
+                data['amount'] = float(raw)
+                break
+        
+        # Pattern: Reference
+        ref_pattern = r'[Rr]eference\s*[:#]\s*([A-Z0-9\-]+)'
+        match = re.search(ref_pattern, sms_text)
+        if match:
+            data['reference'] = match.group(1).strip()
+        
+        # Pattern: Sender
+        sender_pattern = r'[Ff]rom\s*[:#]\s*([0-9\s]+)'
+        match = re.search(sender_pattern, sms_text)
+        if match:
+            data['sender'] = match.group(1).strip()
+        
+        return data
+    
+    def calculate_match_score(
+        self,
+        buyer_submission: Dict[str, any],
+        sms_data: Dict[str, any],
+        expected_amount: float
+    ) -> Tuple[str, int, list]:
+        """
+        Calculate match score between buyer submission and SMS.
+        
+        Returns: (match_type, score, reasons)
+        match_type: EXACT_MATCH, PARTIAL_MATCH, NO_MATCH
+        """
+        score = 0
+        reasons = []
+        matches = {}
+        
+        # 1. Transaction ID match (50 points) - CRITICAL
+        if buyer_submission.get('transaction_id') == sms_data.get('transaction_id'):
+            score += 50
+            matches['transaction_id'] = True
+            reasons.append("✅ Transaction ID matches")
+        else:
+            matches['transaction_id'] = False
+            reasons.append(
+                f"❌ Transaction ID mismatch: "
+                f"{buyer_submission.get('transaction_id')} vs {sms_data.get('transaction_id')}"
+            )
+        
+        # 2. Amount match (25 points)
+        buyer_amount = float(buyer_submission.get('amount', 0))
+        sms_amount = float(sms_data.get('amount', 0))
+        if abs(buyer_amount - sms_amount) < 0.01:  # Small tolerance
+            score += 25
+            matches['amount'] = True
+            reasons.append(f"✅ Amount matches: {buyer_amount} ETB")
+        else:
+            matches['amount'] = False
+            reasons.append(
+                f"❌ Amount mismatch: {buyer_amount} ETB vs {sms_amount} ETB"
+            )
+        
+        # 3. Reference match (15 points)
+        buyer_ref = buyer_submission.get('reference', '')
+        sms_ref = sms_data.get('reference', '')
+        if buyer_ref and sms_ref and buyer_ref in sms_ref:
+            score += 15
+            matches['reference'] = True
+            reasons.append("✅ Reference matches")
+        else:
+            matches['reference'] = False
+            reasons.append("❌ Reference mismatch")
+        
+        # 4. Time window (10 points) - within 30 minutes
+        buyer_time = buyer_submission.get('payment_time')
+        sms_time = sms_data.get('timestamp')
+        if buyer_time and sms_time:
+            try:
+                time_diff = abs(buyer_time - sms_time)
+                if time_diff < timedelta(minutes=30):
+                    score += 10
+                    matches['time_window'] = True
+                    reasons.append(f"✅ Time window: {time_diff.total_seconds()/60:.0f} minutes")
+                else:
+                    matches['time_window'] = False
+                    reasons.append(f"❌ Time window: {time_diff.total_seconds()/60:.0f} minutes")
+            except:
+                matches['time_window'] = 'unknown'
+        else:
+            matches['time_window'] = 'unknown'
+        
+        # Determine match type
+        if score >= 90:
+            match_type = "EXACT_MATCH"
+        elif score >= 70:
+            match_type = "PARTIAL_MATCH"
+        else:
+            match_type = "NO_MATCH"
+        
+        return match_type, score, reasons
+    
+    def get_confidence_emoji(self, match_type: str) -> str:
+        """Get emoji for confidence level"""
+        if match_type == "EXACT_MATCH":
+            return "✅ High confidence"
+        elif match_type == "PARTIAL_MATCH":
+            return "⚠️ Medium confidence"
+        else:
+            return "❌ Low confidence"
+🎯 PART 7: FINAL INSTRUCTION
+text
+## ✅ BUILD COMPLETE
+
+You now have ALL the information needed to build the complete SERA platform:
+
+1. ✅ Frontend — Linear-style design with ALL pages
+2. ✅ Telegram Bot — ALL BUTTONS, ALL flows
+3. ✅ Backend API — ALL endpoints
+4. ✅ Database — Complete Prisma schema
+5. ✅ Storage Channel — Telegram integration
+6. ✅ Payment System — SMS matching engine
+
+### 🚨 MANDATORY:
+
+- EVERY button must work
+- EVERY flow must be complete
+- NO dead ends
+- ALL errors must have recovery paths
+- ALL files must go to storage channel
+- ALL transactions must be logged
+
+### BUILD NOW. TEST EVERYTHING. NO EXCUSES. 🚀

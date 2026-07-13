@@ -1,0 +1,165 @@
+BOT FLOW 7: CREATOR — CREATE POST
+Step 1: Post Type
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  ✍️ Create Post                                            │
+│                                                             │
+│  What type of post?                                        │
+│                                                             │
+│  [📝 Text Only]  [📸 Photo Post]  [🎬 Video Post]         │
+│  [❌ Cancel]                                                │
+└─────────────────────────────────────────────────────────────┘
+Step 2: Content
+
+text
+If [📸 Photo Post]:
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Send me the photo(s) for your post.                       │
+│  (Up to 10 photos)                                         │
+│                                                             │
+│  Type 'done' when finished.                                │
+│                                                             │
+│  [📤 Send Photo]  [📤 Send Photo]                          │
+│                                                             │
+│  Uploaded: ✅ image1.jpg  ✅ image2.jpg                   │
+│                                                             │
+│  [✅ Done]  [❌ Cancel]                                    │
+└─────────────────────────────────────────────────────────────┘
+    │
+    ▼
+┌─────────────────────────────────────────────────────────────┐
+│  Now write the text for your post.                         │
+│  (or type 'skip' for no text)                              │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [Type post text...]                               │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  [✅ Next]  [🔙 Back]  [❌ Cancel]                        │
+└─────────────────────────────────────────────────────────────┘
+Step 3: Visibility
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Who should see this post?                                 │
+│                                                             │
+│  [🌍 Public — All followers]                               │
+│  [🔒 Subscribers Only]                                     │
+│                                                             │
+│  [🔙 Back]  [❌ Cancel]                                    │
+└─────────────────────────────────────────────────────────────┘
+Step 4: Content Warning
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Add a content warning?                                    │
+│                                                             │
+│  [⚠️ Yes]  [✅ No]                                          │
+│                                                             │
+│  [🔙 Back]  [❌ Cancel]                                    │
+└─────────────────────────────────────────────────────────────┘
+Step 5: Preview & Publish
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  📝 Post Preview:                                          │
+│                                                             │
+│  "{text_preview}"                                           │
+│  📸 {photo_count} photos                                    │
+│  👁️ {visibility}                                           │
+│                                                             │
+│  [✅ Publish]  [✏️ Edit Text]  [❌ Cancel]                 │
+└─────────────────────────────────────────────────────────────┘
+Step 6: Success
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  ✅ Post published! 🎉                                     │
+│                                                             │
+│  Followers have been notified.                              │
+│                                                             │
+│  [📝 View Post]  [✍️ Create Another]  [🏠 Menu]           │
+└─────────────────────────────────────────────────────────────┘
+BOT FLOW 8: WALLET & WITHDRAWAL
+Step 1: Wallet View
+
+text
+User taps [💰 Wallet] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  💰 Your Wallet                                            │
+│                                                             │
+│  Available: {available}.00 ETB                             │
+│  Pending: {pending}.00 ETB                                 │
+│  ───────────────────────────────────────────────────────── │
+│  Total: {total}.00 ETB                                     │
+│                                                             │
+│  This month: +{monthly}.00 ETB                             │
+│                                                             │
+│  [💸 Withdraw]  [📋 Transactions]  [📄 Statement]         │
+│  [🏠 Menu]                                                 │
+└─────────────────────────────────────────────────────────────┘
+Step 2: Withdrawal Request
+
+text
+User taps [💸 Withdraw] → Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  💸 Withdrawal                                             │
+│                                                             │
+│  Available: {available}.00 ETB                             │
+│  Minimum: 500 ETB                                          │
+│                                                             │
+│  Quick amounts:                                             │
+│  [500 ETB] [1,000 ETB] [2,000 ETB] [5,000 ETB]            │
+│  [10,000 ETB] [All]                                        │
+│                                                             │
+│  Or type custom:                                            │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  [5000]                                            │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  To bank:                                                   │
+│  🏦 {bank_name} · Account ****{last4}                      │
+│                                                             │
+│  [✅ Confirm]  [❌ Cancel]                                 │
+└─────────────────────────────────────────────────────────────┘
+Step 3: Confirmation
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  Confirm Withdrawal                                        │
+│                                                             │
+│  Withdraw {amount} ETB to:                                  │
+│  🏦 {bank_name} · ****{last4}                              │
+│                                                             │
+│  [✅ Confirm]  [❌ Cancel]                                 │
+└─────────────────────────────────────────────────────────────┘
+Step 4: Success
+
+text
+Bot sends:
+
+┌─────────────────────────────────────────────────────────────┐
+│  ✅ Withdrawal request submitted!                          │
+│                                                             │
+│  Reference: #WD-{id}                                       │
+│  ⏳ Processing within 24 hours                             │
+│                                                             │
+│  [📋 View Requests]  [🏠 Menu]                            │
+└─────────────────────────────────────────────────────────────┘
